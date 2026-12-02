@@ -172,3 +172,23 @@ rex.action({
     end,
 })
 rex.bind("ctrl+space>g", "lazygit")
+
+rex.action({
+    name = "float_shell",
+    title = "Floating Terminal",
+    run = function(ctx)
+        local _, err = rex.call("session.new_layer", {
+            session_id = ctx.session_id,
+            bounds = { 0.1, 0.1, 0.8, 0.8 },
+            focus = true,
+            layout = rex.layout.block({
+                flavor = "com.superlogical.terminal.shell",
+                options = { cwd = focused_cwd(ctx) },
+            }),
+        })
+        if err ~= nil then
+            error(err, 0)
+        end
+    end,
+})
+rex.bind("ctrl+space>t", "float_shell")
