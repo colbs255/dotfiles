@@ -11,6 +11,7 @@ version_check = false
 
 [ui]
 status_indicators = "symbols"
+agent_panel_sort = "priority"
 
 [ui.toast]
 delivery = "system"
