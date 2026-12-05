@@ -169,7 +169,7 @@ choice=$(printf '%s\n' " Lock" " Shutdown" "󰍃 Logout" " Reboot" | fu
 case "$choice" in
     0) hyprlock ;;
     1) systemctl poweroff ;;
-    2) hyprctl dispatch exit ;;
+    2) hyprctl dispatch 'hl.dsp.exit()' ;;
     3) systemctl reboot ;;
 esac
 ]]
