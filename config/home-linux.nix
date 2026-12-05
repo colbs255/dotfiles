@@ -101,7 +101,7 @@
     # Creative / CAD
     godot
     inkscape
-    openscad-unstable
+    openscad
 
     # Media
     mpv
