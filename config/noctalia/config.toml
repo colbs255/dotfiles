@@ -17,6 +17,24 @@ setup_wizard_enabled = false
 down = ["Down", "Ctrl+n"]
 up = ["Up", "Ctrl+p"]
 
+# Idle: lock at 10 min, screen off at 11, suspend at 15 (seconds).
+# Overriding a behavior table drops its defaults, so action and timeout are
+# spelled out.
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 660
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = true
+timeout = 900
+
 # mpvpaper draws the (video) wallpaper; see config/umbriel/config.toml.
 [wallpaper]
 enabled = false

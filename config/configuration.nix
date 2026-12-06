@@ -62,6 +62,9 @@
   };
   programs.ssh.startAgent = true;
   security.pam.services.hyprlock = { };
+  # Noctalia's lock screen authenticates against the "noctalia" PAM service;
+  # without it PAM falls back to "other", which denies everything.
+  security.pam.services.noctalia = { };
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
