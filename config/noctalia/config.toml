@@ -1,0 +1,16 @@
+# Noctalia shell config - only overrides of the defaults.
+# Settings changed in the GUI are written to the state dir, not here.
+# See all keys with `noctalia config export full`.
+
+[bar.default]
+start = ["workspaces"]
+center = ["active_window"]
+end = ["network", "volume", "clock"]
+margin_ends = 20
+
+[shell]
+setup_wizard_enabled = false
+
+# mpvpaper draws the (video) wallpaper; see config/umbriel/config.toml.
+[wallpaper]
+enabled = false
