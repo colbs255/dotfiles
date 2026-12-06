@@ -1,4 +1,4 @@
-# Linux home-manager config: home-common.nix plus the Hyprland desktop
+# Linux home-manager config: home-common.nix plus the Umbriel/Noctalia desktop
 # stack, GTK theming, and packages/xdg entries that don't apply (or don't
 # build) on macOS.
 { pkgs, ... }:
@@ -29,12 +29,8 @@
   };
 
   xdg.configFile = {
-    fuzzel.source = ./fuzzel;
-    mako.source = ./mako;
-    hypr.source = ./hypr;
     umbriel.source = ./umbriel;
     noctalia.source = ./noctalia;
-    waybar.source = ./waybar;
     wallpapers.source = ./wallpapers;
     foot.source = ./foot;
     zathura.source = ./zathura;
@@ -71,21 +67,12 @@
   };
 
   home.packages = with pkgs; [
-    # Hyprland / Wayland desktop
+    # Umbriel / Wayland desktop
     mpvpaper
-    hyprlock
-    hyprpicker
     noctalia
-    waybar
-    fuzzel
     foot
-    mako
     libnotify
-    slurp
-    grim
-    swappy
     wl-clipboard
-    cliphist
 
     # File / doc viewers
     thunar

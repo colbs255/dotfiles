@@ -19,9 +19,8 @@ and macOS. `flake.nix` exposes:
    module exists).
 2. Add the package to `home.packages` in `config/home.nix` if it's new.
 3. Add the `xdg.configFile` mapping in `config/home.nix`.
-4. If the tool needs autostarting under Hyprland, add it to the
-   `hl.on("hyprland.start", ...)` block in `config/hypr/hyprland.lua` using
-   `hl.exec_cmd(...)`.
+4. If the tool needs autostarting under Umbriel, add it to the `autostart`
+   list under `[general]` in `config/umbriel/config.toml`.
 
 ## Updating
 
