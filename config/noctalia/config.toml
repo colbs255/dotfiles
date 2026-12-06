@@ -11,6 +11,12 @@ margin_ends = 20
 [shell]
 setup_wizard_enabled = false
 
+# Simple launcher: just a search field and results (no tabs, toolbar, or
+# category chips).
+[shell.launcher]
+layout = "simple"
+categories = false
+
 # Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
 # alongside the default arrow keys.
 [keybinds]
