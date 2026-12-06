@@ -52,7 +52,6 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  programs.hyprland.enable = true;
   programs.umbriel.enable = true;
   programs.steam.enable = true;
   hardware.enableRedistributableFirmware = true;
@@ -61,7 +60,6 @@
     extraPackages = with pkgs; [ intel-media-driver ];
   };
   programs.ssh.startAgent = true;
-  security.pam.services.hyprlock = { };
   # Noctalia's lock screen authenticates against the "noctalia" PAM service;
   # without it PAM falls back to "other", which denies everything.
   security.pam.services.noctalia = { };

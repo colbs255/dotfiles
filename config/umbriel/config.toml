@@ -54,7 +54,7 @@ unfocused = "#595959aa"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
-# Tabs (Hyprland groups)
+# Tabs
 "Mod+T" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Tab" = "column-focus-tab-next"
 "Mod+Shift+Tab" = "column-focus-tab-previous"
