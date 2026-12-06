@@ -11,6 +11,12 @@ margin_ends = 20
 [shell]
 setup_wizard_enabled = false
 
+# Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
+# alongside the default arrow keys.
+[keybinds]
+down = ["Down", "Ctrl+n"]
+up = ["Up", "Ctrl+p"]
+
 # mpvpaper draws the (video) wallpaper; see config/umbriel/config.toml.
 [wallpaper]
 enabled = false
