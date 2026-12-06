@@ -46,6 +46,8 @@ unfocused = "#595959aa"
 "Mod+Shift+Space" = { action = "spawn sh -c 'q=$(echo | noctalia dmenu -p \"G: \") && [ -n \"$q\" ] && xdg-open \"https://www.google.com/search?q=$q\"'", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Shift+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold all", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold all reverse", repeat = false }
 
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
