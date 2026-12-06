@@ -269,10 +269,14 @@ local function claudeConsoleCover(top, bottom)
         gaps_in = 0,
         gaps_out = { top = top, right = 0, bottom = bottom, left = 0 },
         no_border = true,
-
-        on_created_empty = "[workspace special:claude silent] " .. claudeTerm,
     })
 end
+
+hl.on("workspace.created", function(ws)
+    if ws.name == "special:claude" and ws.is_empty then
+        hl.exec_cmd(claudeTerm, { workspace = "special:claude silent" })
+    end
+end)
 
 local function claudeConsoleFit()
     local monitor = hl.get_active_monitor()
