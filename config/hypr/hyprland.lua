@@ -120,6 +120,10 @@ hl.config({
         force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo = true,
     },
+    ecosystem = {
+        no_donation_nag = true,
+        no_update_news = true,
+    },
 })
 
 ---------------
