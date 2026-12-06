@@ -53,6 +53,7 @@
   };
 
   programs.hyprland.enable = true;
+  programs.umbriel.enable = true;
   programs.steam.enable = true;
   hardware.enableRedistributableFirmware = true;
   hardware.graphics = {

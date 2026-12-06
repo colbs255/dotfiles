@@ -32,6 +32,8 @@
     fuzzel.source = ./fuzzel;
     mako.source = ./mako;
     hypr.source = ./hypr;
+    umbriel.source = ./umbriel;
+    noctalia.source = ./noctalia;
     waybar.source = ./waybar;
     wallpapers.source = ./wallpapers;
     foot.source = ./foot;
@@ -73,6 +75,7 @@
     mpvpaper
     hyprlock
     hyprpicker
+    noctalia
     waybar
     fuzzel
     foot
