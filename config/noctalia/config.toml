@@ -9,10 +9,9 @@ end = ["network", "volume", "clock"]
 margin_ends = 20
 margin_edge = 6
 scale = 1.25
-# No bar strip: transparent background, and no shadow or blur behind it.
+widget_spacing = 18
+# No bar strip: widgets sit directly on the wallpaper.
 background_opacity = 0.0
-shadow = false
-compositor_blur = false
 
 [shell]
 setup_wizard_enabled = false
