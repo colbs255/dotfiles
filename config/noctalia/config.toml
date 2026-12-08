@@ -7,6 +7,11 @@ start = ["workspaces"]
 center = ["active_window"]
 end = ["network", "volume", "clock"]
 margin_ends = 20
+margin_edge = 6
+scale = 1.25
+widget_spacing = 18
+# No bar strip: widgets sit directly on the wallpaper.
+background_opacity = 0.0
 
 [shell]
 setup_wizard_enabled = false
@@ -53,3 +58,6 @@ builtin = "Tokyo-Night"
 
 [weather]
 enabled = false
+
+[widget.network]
+show_label = false
