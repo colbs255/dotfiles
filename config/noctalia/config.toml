@@ -7,6 +7,12 @@ start = ["workspaces"]
 center = ["active_window"]
 end = ["network", "volume", "clock"]
 margin_ends = 20
+margin_edge = 6
+scale = 1.25
+# No bar strip: transparent background, and no shadow or blur behind it.
+background_opacity = 0.0
+shadow = false
+compositor_blur = false
 
 [shell]
 setup_wizard_enabled = false
