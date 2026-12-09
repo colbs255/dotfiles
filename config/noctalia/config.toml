@@ -49,9 +49,13 @@ action = "lock_and_suspend"
 enabled = true
 timeout = 900
 
-# mpvpaper draws the (video) wallpaper; see config/umbriel/config.toml.
+# Single still wallpaper: the only image in this directory.
 [wallpaper]
-enabled = false
+enabled = true
+directory = "~/.config/wallpapers/desktop"
+
+[wallpaper.default]
+path = "~/.config/wallpapers/desktop/desktop.png"
 
 [theme]
 builtin = "Tokyo-Night"

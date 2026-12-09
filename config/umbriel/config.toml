@@ -5,7 +5,6 @@
 [general]
 autostart = [
   "noctalia",
-  "mpvpaper -o 'no-audio loop-file=inf hwdec=vaapi really-quiet' '*' ~/.config/wallpapers/desktop",
 ]
 show_cheatsheet = false
 
