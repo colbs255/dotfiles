@@ -90,8 +90,10 @@ unfocused = "#595959aa"
 "Mod+Shift+8" = "window-move-to-workspace 8"
 "Mod+Shift+9" = "window-move-to-workspace 9"
 "Mod+Shift+0" = "window-move-to-workspace 10"
-"Mod+WheelDown" = "window-focus-right"
-"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+Ctrl+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+Ctrl+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 

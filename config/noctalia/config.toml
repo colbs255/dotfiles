@@ -61,3 +61,6 @@ enabled = false
 
 [widget.network]
 show_label = false
+
+[widget.volume]
+show_label = false
