@@ -41,6 +41,7 @@ unfocused = "#595959aa"
 [keybinds]
 "Mod+Return" = { action = "spawn foot fish", repeat = false }
 "Mod+Shift+Return" = { action = "spawn firefox", repeat = false }
+"Mod+E" = { action = "spawn thunar", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn sh -c 'q=$(echo | noctalia dmenu -p \"G: \") && [ -n \"$q\" ] && xdg-open \"https://www.google.com/search?q=$q\"'", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
@@ -52,6 +53,7 @@ unfocused = "#595959aa"
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+D" = { action = "window-toggle-floating", repeat = false }
+"Mod+C" = "column-center"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Minus" = "window-modify-primary-extent -0.02"
