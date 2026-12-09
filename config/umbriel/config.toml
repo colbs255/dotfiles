@@ -93,8 +93,8 @@ unfocused = "#595959aa"
 "Mod+WheelLeft" = "window-focus-left"
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
-"Mod+Ctrl+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
-"Mod+Ctrl+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
 
 "Mod+S" = "scratchpad-toggle"
 "Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }
