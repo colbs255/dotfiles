@@ -68,7 +68,6 @@
 
   home.packages = with pkgs; [
     # Umbriel / Wayland desktop
-    mpvpaper
     noctalia
     foot
     libnotify
