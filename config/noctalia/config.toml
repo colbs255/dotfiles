@@ -15,8 +15,6 @@ background_opacity = 0.0
 
 [shell]
 setup_wizard_enabled = false
-# Act as the session's polkit authentication agent (GUI password prompts for
-# pkexec, mounting internal disks, etc.). Don't run a second agent alongside.
 polkit_agent = true
 
 # Simple launcher: just a search field and results (no tabs, toolbar, or
