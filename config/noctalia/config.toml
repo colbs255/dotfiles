@@ -15,6 +15,7 @@ background_opacity = 0.0
 
 [shell]
 setup_wizard_enabled = false
+polkit_agent = true
 
 # Simple launcher: just a search field and results (no tabs, toolbar, or
 # category chips).
