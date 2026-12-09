@@ -25,6 +25,9 @@ categories = false
 [shell.window_switcher]
 style = "compact"
 
+[shell.panel]
+control_center_placement = "floating"
+
 # Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
 # alongside the default arrow keys.
 [keybinds]
