@@ -34,9 +34,6 @@
     wallpapers.source = ./wallpapers;
     foot.source = ./foot;
     zathura.source = ./zathura;
-    # Only uca.xml is managed here (not the whole Thunar/ dir) so that
-    # thunarrc/accels.scm stay writable for Thunar's own runtime state.
-    "Thunar/uca.xml".source = ./thunar/uca.xml;
   };
 
   # Nixpkgs 25.05 moved the location of nerdfonts and apps don't like it
@@ -74,7 +71,7 @@
     wl-clipboard
 
     # File / doc viewers
-    thunar
+    luciole
     zathura
     mupdf
     xdg-utils

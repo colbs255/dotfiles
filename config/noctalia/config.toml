@@ -64,6 +64,11 @@ path = "~/.config/wallpapers/desktop/desktop.png"
 [theme]
 builtin = "Tokyo-Night"
 
+# Write the palette to ~/.config/luciole/colors.toml so Luciole follows it.
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["luciole"]
+
 [weather]
 enabled = false
 

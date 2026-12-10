@@ -4,7 +4,7 @@
 [keybinds]
 "Mod+Return" = { action = "spawn foot fish", repeat = false }
 "Mod+Shift+Return" = { action = "spawn firefox", repeat = false }
-"Mod+E" = { action = "spawn thunar", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn sh -c 'q=$(echo | noctalia dmenu -p \"G: \") && [ -n \"$q\" ] && xdg-open \"https://www.google.com/search?q=$q\"'", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
