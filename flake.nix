@@ -11,6 +11,7 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs =
@@ -29,6 +30,8 @@
           final: prev: {
             # Add firefox extensions to our packages (empty on Darwin: firefox isn't packaged there)
             firefox-extensions = inputs.firefox-addons.packages.${system} or { };
+            # Noctalia's file manager; not in nixpkgs (Linux only)
+            luciole = inputs.luciole.packages.${system}.default;
           }
         )
         // {
