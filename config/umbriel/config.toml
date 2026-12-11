@@ -47,6 +47,27 @@ match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
 default_floating_size_px = { width = 1020, height = 900 }
 
+# General scratchpad for Mod+S / Mod+Shift+S. Once any named scratchpad
+# exists, every scratchpad action needs a name.
+[[scratchpad]]
+name = "main"
+
+# Quake-style drop-down terminal, toggled with Mod+` (see keybinds.toml).
+# Spawns Claude in ~/scratch on first toggle, dropping to fish when it quits;
+# exiting fish resets the pad.
+[[scratchpad]]
+name = "quake"
+spawn_when_empty = "sh -c 'mkdir -p ~/scratch && cd ~/scratch && exec foot --app-id=quake fish -C claude'"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^quake$"
+default_scratchpad = "quake"
+default_floating = true
+# 0.995 leaves ~10px side margins on 3840px, like layout.gap (no floating gap option).
+default_floating_size = { width = 0.995, height = 0.45 }
+default_position = { anchor = "top", x = 0, y = 10 }
+
 # Blur Noctalia's bar/panels/notifications.
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
