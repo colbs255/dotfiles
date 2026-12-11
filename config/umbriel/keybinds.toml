@@ -70,8 +70,9 @@
 "Mod+Ctrl+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
 "Mod+Ctrl+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
 
-"Mod+S" = "scratchpad-toggle"
-"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }
+"Mod+S" = "scratchpad-toggle main"
+"Mod+Shift+S" = { action = "window-toggle-scratchpad main", repeat = false }
+"Mod+Grave" = { action = "scratchpad-toggle quake", repeat = false }
 
 # Escape hatch when a fullscreen app or VM grabs the keyboard.
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
