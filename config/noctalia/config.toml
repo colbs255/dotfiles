@@ -5,7 +5,7 @@
 [bar.default]
 start = ["workspaces"]
 center = ["active_window"]
-end = ["network", "volume", "clock"]
+end = ["network", "bluetooth", "volume", "clock"]
 margin_ends = 20
 margin_edge = 6
 scale = 1.25
@@ -76,4 +76,7 @@ enabled = false
 show_label = false
 
 [widget.volume]
+show_label = false
+
+[widget.bluetooth]
 show_label = false
