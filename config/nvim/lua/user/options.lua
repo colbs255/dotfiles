@@ -71,8 +71,12 @@ vim.g.clipboard = {
 
 -- Diagnostics
 vim.diagnostic.config({
-    -- Only shows diagnostic for current line
-    virtual_lines = { current_line = true },
+    -- Inline text never shifts code; open the float for long messages
+    virtual_text = { spacing = 4, prefix = "●" },
+    severity_sort = true,
+    float = { border = "rounded", source = true },
+    -- Show the full message when jumping with ]d / [d
+    jump = { float = true },
 })
 
 vim.filetype.add({
