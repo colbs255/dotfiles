@@ -47,11 +47,7 @@ local function toggleNumber()
 end
 
 local function toggleDiagnostics()
-    if vim.diagnostic.is_disabled() then
-        vim.diagnostic.enable()
-    else
-        vim.diagnostic.disable()
-    end
+    vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end
 
 -- stylua: ignore start
