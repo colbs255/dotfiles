@@ -17,6 +17,7 @@
   # Networking
   networking.networkmanager.enable = true;
   services.openssh.enable = pkgs.lib.mkForce false;
+  networking.firewall.enable = true;
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
