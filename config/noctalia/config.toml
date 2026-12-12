@@ -4,7 +4,7 @@
 
 [bar.default]
 start = ["workspaces"]
-center = ["active_window"]
+center = []
 end = ["network", "bluetooth", "volume", "clock"]
 margin_ends = 20
 margin_edge = 6
