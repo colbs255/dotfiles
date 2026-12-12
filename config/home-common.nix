@@ -9,7 +9,6 @@
 
   xdg.configFile = {
     lazygit.source = ./lazygit;
-    gitui.source = ./gitui;
     ideavim.source = ./ideavim;
     nvim.source = ./nvim;
     helix.source = ./helix;
@@ -77,11 +76,9 @@
     git
     gh
     lazygit
-    gitui
     delta
 
     # AI / agent tooling
-    opencode
     claude-code
     codex
     herdr
@@ -92,7 +89,6 @@
     just
     gcc
     tree-sitter
-    temurin-bin-25
     shellcheck
     bash-language-server
     direnv
