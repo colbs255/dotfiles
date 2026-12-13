@@ -13,25 +13,16 @@
 # read-write. The one dynamic grant added here is the repo's shared git dir
 # when it lives outside the cwd (git worktrees, or launching from a repo
 # subdirectory), since git can't commit without it.
+#
+# nono runs as a child of this script rather than via exec. nono makes itself
+# non-dumpable, so its /proc/<pid>/environ is unreadable and herdr can't see
+# the HERDR_AGENT hint (set by sandboxed.nix) on it; this script stays the
+# pane's readable foreground process instead. Termination signals sent to
+# this script are forwarded to nono so it doesn't outlive the wrapper.
 set -euo pipefail
 
 profile=$1
 real=$2
-
-# Inside herdr, the pane's foreground process would be nono, which herdr can't
-# identify as an agent. Herdr honours a HERDR_AGENT hint, but reads it from
-# /proc/<pid>/environ, and nono makes itself non-dumpable so its environ is
-# root-owned and unreadable. So this script stays alive as the foreground
-# process (nono runs as a child rather than via exec), and re-execs itself
-# once so HERDR_AGENT is in its own exec-time environ (a plain `export` would
-# not show up in /proc).
-herdr_agent=
-if [ "${HERDR_ENV:-}" = 1 ]; then
-    herdr_agent=${real##*/}
-    if [ "${HERDR_AGENT:-}" != "$herdr_agent" ]; then
-        exec env HERDR_AGENT="$herdr_agent" "$0" "$@"
-    fi
-fi
 shift 2
 
 args=(--silent --profile "$profile" --allow-cwd)
@@ -43,8 +34,16 @@ if common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); 
     esac
 fi
 
-if [ -n "$herdr_agent" ]; then
-    nono run "${args[@]}" -- "$real" "$@"
-else
-    exec nono run "${args[@]}" -- "$real" "$@"
-fi
+# Without job control, bash gives background jobs /dev/null as stdin unless
+# it's redirected explicitly; nono needs the terminal.
+nono run "${args[@]}" -- "$real" "$@" <&0 &
+child=$!
+trap 'kill -TERM "$child" 2>/dev/null || true' TERM HUP INT
+
+# A trapped signal interrupts `wait`, so keep waiting until nono has exited.
+status=0
+while :; do
+    wait "$child" && status=0 || status=$?
+    kill -0 "$child" 2>/dev/null || break
+done
+exit "$status"
