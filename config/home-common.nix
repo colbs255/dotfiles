@@ -11,6 +11,8 @@ let
     name = "run-sandboxed";
     runtimeInputs = [
       pkgs.nono
+      # run-sandboxed.sh calls `git rev-parse --git-common-dir` to find a
+      # worktree's shared .git dir outside the cwd and grant it to the sandbox.
       pkgs.git
     ];
     text = builtins.readFile ./nono/run-sandboxed.sh;
@@ -21,6 +23,7 @@ let
       bin,
       profile,
       extraArgs ? [ ],
+      env ? { },
     }:
     pkgs.symlinkJoin {
       name = "${bin}-sandboxed";
@@ -30,6 +33,7 @@ let
         ln -s ${pkg}/bin/${bin} "$out/bin/${bin}-unsandboxed"
         cat > "$out/bin/${bin}" <<EOF
         #!${pkgs.runtimeShell}
+        ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=${lib.escapeShellArg v}\n") env)}
         exec ${runSandboxed}/bin/run-sandboxed ${profile} ${pkg}/bin/${bin} ${lib.escapeShellArgs extraArgs} "\$@"
         EOF
         chmod +x "$out/bin/${bin}"
@@ -126,6 +130,9 @@ in
       bin = "claude";
       profile = "claude";
       extraArgs = [ "--dangerously-skip-permissions" ];
+      # ~/.claude is read-only in the sandbox, so skip transcript and prompt
+      # history writes instead of warning that they fail.
+      env.CLAUDE_CODE_SKIP_PROMPT_HISTORY = "1";
     })
     (sandboxed {
       pkg = codex;
