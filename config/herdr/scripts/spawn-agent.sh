@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Popup command bound to prefix+d (see keys.command in config.toml):
-# picks a workspace, creates a worktree in it, and starts a named agent
+# picks a project from ~/projects (opening a workspace for it if needed),
+# creates a worktree in it, and starts a named agent
 # there with a prompt. The agent/worktree name is derived automatically
 # from the prompt (via a quick haiku call) rather than typed by hand.
 #
@@ -26,13 +27,14 @@ fail() {
     exit 1
 }
 
-# List open workspaces and let the user fuzzy-pick one by repo/label.
-if ! workspaces_json=$(herdr workspace list 2>&1); then
-    fail "failed to list workspaces: $workspaces_json"
-fi
+# Fuzzy-pick a project folder from ~/projects. The matching workspace is
+# reused if one is already open, otherwise a new one is created for it.
+projects_dir="$HOME/projects"
+[ -d "$projects_dir" ] || fail "$projects_dir does not exist"
 
-workspace_label=$(jq -r '.result.workspaces[] | (.worktree.repo_name // .label)' <<<"$workspaces_json" |
-    sort -u | fzf --prompt="workspace> ") || fail "no workspace selected"
+workspace_label=$(find "$projects_dir" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -printf '%f\n' |
+    sort | fzf --prompt="project> ") || fail "no project selected"
+project_path="$projects_dir/$workspace_label"
 
 # Open $EDITOR on a template so the user can type the task description.
 # Markdown extension so the editor applies markdown highlighting/wrapping to
@@ -51,13 +53,25 @@ after_hash=$(md5sum "$input_file" | cut -d' ' -f1)
 prompt=$(<"$input_file")
 [ -n "${prompt// /}" ] || fail "prompt required"
 
-# Map the human-readable label back to herdr's internal workspace id.
+# Reuse an open workspace for this project if there is one (preferring the
+# main checkout over linked worktrees), otherwise create one rooted at it.
+if ! workspaces_json=$(herdr workspace list 2>&1); then
+    fail "failed to list workspaces: $workspaces_json"
+fi
+
 workspace_id=$(jq -r --arg q "$workspace_label" '
     [.result.workspaces[] | select((.worktree.repo_name // .label) == $q)]
     | sort_by(.worktree.is_linked_worktree // false)
     | .[0].workspace_id // empty
 ' <<<"$workspaces_json")
-[ -n "$workspace_id" ] || fail "could not resolve workspace id for '$workspace_label'"
+
+if [ -z "$workspace_id" ]; then
+    if ! create_result=$(herdr workspace create --cwd "$project_path" --label "$workspace_label" --no-focus 2>&1); then
+        fail "workspace create: $create_result"
+    fi
+    workspace_id=$(jq -r '.result.workspace.workspace_id // empty' <<<"$create_result")
+    [ -n "$workspace_id" ] || fail "no workspace id in workspace create response"
+fi
 
 # Hand the prompt off via a file (rather than passed as an argv word) so that a prompt
 # containing literal $-sequences can't be mangled by the shell parsing the `pane run`
