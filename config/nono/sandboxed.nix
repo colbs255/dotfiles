@@ -21,7 +21,6 @@ let
       bin,
       profile,
       extraArgs ? [ ],
-      env ? { },
     }:
     pkgs.symlinkJoin {
       name = "${bin}-sandboxed";
@@ -31,7 +30,6 @@ let
         ln -s ${pkg}/bin/${bin} "$out/bin/${bin}-unsandboxed"
         cat > "$out/bin/${bin}" <<EOF
         #!${pkgs.runtimeShell}
-        ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=${lib.escapeShellArg v}\n") env)}
         exec ${runSandboxed}/bin/run-sandboxed ${profile} ${pkg}/bin/${bin} ${lib.escapeShellArgs extraArgs} "\$@"
         EOF
         chmod +x "$out/bin/${bin}"

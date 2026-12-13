@@ -8,7 +8,7 @@
     "include": ["claude_code_linux", "claude_cache_linux"]
   },
   "filesystem": {
-    "read": ["$HOME/.claude"],
-    "read_file": ["~/.claude.json"]
+    "allow": ["$HOME/.claude"],
+    "allow_file": ["~/.claude.json"]
   }
 }

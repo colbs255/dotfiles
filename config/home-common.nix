@@ -96,9 +96,6 @@ in
       bin = "claude";
       profile = "claude";
       extraArgs = [ "--dangerously-skip-permissions" ];
-      # ~/.claude is read-only in the sandbox, so skip transcript and prompt
-      # history writes instead of warning that they fail.
-      env.CLAUDE_CODE_SKIP_PROMPT_HISTORY = "1";
     })
     (sandboxed {
       pkg = codex;
