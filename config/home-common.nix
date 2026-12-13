@@ -37,11 +37,7 @@ in
     # Only the config file is managed here (not the whole gh/ dir) so that
     # hosts.yml stays a regular writable file for `gh auth login` to use.
     "gh/config.yml".source = ./gh/config.yml;
-    # Only the profiles are managed here (not the whole nono/ dir) so that
-    # profile-drafts/ stays writable for nono's own runtime use.
-    "nono/profiles/agent.json".source = ./nono/profiles/agent.json;
-    "nono/profiles/claude.json".source = ./nono/profiles/claude.json;
-    "nono/profiles/codex.json".source = ./nono/profiles/codex.json;
+    "nono/profiles".source = ./nono/profiles;
   };
 
   home.file.".bash_profile".source = ./bash/.bash_profile;
