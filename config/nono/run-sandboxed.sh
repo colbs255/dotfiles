@@ -13,6 +13,12 @@
 # read-write. The one dynamic grant added here is the repo's shared git dir
 # when it lives outside the cwd (git worktrees, or launching from a repo
 # subdirectory), since git can't commit without it.
+#
+# nono runs as a child of this script rather than via exec. nono makes itself
+# non-dumpable, so its /proc/<pid>/environ is unreadable and herdr can't see
+# the HERDR_AGENT hint (set by sandboxed.nix) on it; this script stays the
+# pane's readable foreground process instead. Termination signals sent to
+# this script are forwarded to nono so it doesn't outlive the wrapper.
 set -euo pipefail
 
 profile=$1
@@ -28,4 +34,16 @@ if common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); 
     esac
 fi
 
-exec nono run "${args[@]}" -- "$real" "$@"
+# Without job control, bash gives background jobs /dev/null as stdin unless
+# it's redirected explicitly; nono needs the terminal.
+nono run "${args[@]}" -- "$real" "$@" <&0 &
+child=$!
+trap 'kill -TERM "$child" 2>/dev/null || true' TERM HUP INT
+
+# A trapped signal interrupts `wait`, so keep waiting until nono has exited.
+status=0
+while :; do
+    wait "$child" && status=0 || status=$?
+    kill -0 "$child" 2>/dev/null || break
+done
+exit "$status"

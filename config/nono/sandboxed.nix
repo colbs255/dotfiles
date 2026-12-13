@@ -30,6 +30,9 @@ let
         ln -s ${pkg}/bin/${bin} "$out/bin/${bin}-unsandboxed"
         cat > "$out/bin/${bin}" <<EOF
         #!${pkgs.runtimeShell}
+        # Tells herdr which agent's detection to use: the pane's foreground
+        # process is the sandbox wrapper, not the agent. Harmless elsewhere.
+        export HERDR_AGENT=${bin}
         exec ${runSandboxed}/bin/run-sandboxed ${profile} ${pkg}/bin/${bin} ${lib.escapeShellArgs extraArgs} "\$@"
         EOF
         chmod +x "$out/bin/${bin}"
