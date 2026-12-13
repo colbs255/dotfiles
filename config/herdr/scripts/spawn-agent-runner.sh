@@ -49,7 +49,7 @@ pane_id=$(jq -r ".result.root_pane.pane_id // empty" <<<"$step_result")
 [ -n "$pane_id" ] || notify_fail "no pane id in worktree create response"
 
 # Start a named Claude agent in that worktree's pane.
-run_step "agent start" herdr agent start "$name" --kind claude --pane "$pane_id" -- --dangerously-skip-permissions
+run_step "agent start" herdr agent start "$name" --kind claude --pane "$pane_id"
 
 # Submit the task prompt to it and wait for it to be delivered.
 run_step "agent prompt" herdr agent prompt "$name" "$prompt" --wait

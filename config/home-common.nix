@@ -1,7 +1,41 @@
 # Cross-platform home-manager config: shared across NixOS and macOS.
 # Imported by ./home-linux.nix / ./home-darwin.nix, which add OS-specific
 # config (desktop environment, GTK, xdg mime, etc.) on top.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  # Agents run inside a nono sandbox (profiles in ./nono/profiles). The
+  # sandboxed package keeps the real package's other files (completions,
+  # helper binaries) but replaces bin/<bin> with a wrapper, and keeps the raw
+  # binary as bin/<bin>-unsandboxed as a deliberate escape hatch.
+  runSandboxed = pkgs.writeShellApplication {
+    name = "run-sandboxed";
+    runtimeInputs = [
+      pkgs.nono
+      pkgs.git
+    ];
+    text = builtins.readFile ./nono/run-sandboxed.sh;
+  };
+  sandboxed =
+    {
+      pkg,
+      bin,
+      profile,
+      extraArgs ? [ ],
+    }:
+    pkgs.symlinkJoin {
+      name = "${bin}-sandboxed";
+      paths = [ pkg ];
+      postBuild = ''
+        rm "$out/bin/${bin}"
+        ln -s ${pkg}/bin/${bin} "$out/bin/${bin}-unsandboxed"
+        cat > "$out/bin/${bin}" <<EOF
+        #!${pkgs.runtimeShell}
+        exec ${runSandboxed}/bin/run-sandboxed ${profile} ${pkg}/bin/${bin} ${lib.escapeShellArgs extraArgs} "\$@"
+        EOF
+        chmod +x "$out/bin/${bin}"
+      '';
+    };
+in
 {
   home.username = "colby";
 
@@ -33,6 +67,11 @@
     # Only the config file is managed here (not the whole gh/ dir) so that
     # hosts.yml stays a regular writable file for `gh auth login` to use.
     "gh/config.yml".source = ./gh/config.yml;
+    # Only the profiles are managed here (not the whole nono/ dir) so that
+    # profile-drafts/ stays writable for nono's own runtime use.
+    "nono/profiles/agent.json".source = ./nono/profiles/agent.json;
+    "nono/profiles/claude.json".source = ./nono/profiles/claude.json;
+    "nono/profiles/codex.json".source = ./nono/profiles/codex.json;
   };
 
   home.file.".bash_profile".source = ./bash/.bash_profile;
@@ -79,8 +118,21 @@
     delta
 
     # AI / agent tooling
-    claude-code
-    codex
+    nono
+    # nono is the only boundary: the agents' own permission prompts and
+    # built-in sandboxes are switched off inside it.
+    (sandboxed {
+      pkg = claude-code;
+      bin = "claude";
+      profile = "claude";
+      extraArgs = [ "--dangerously-skip-permissions" ];
+    })
+    (sandboxed {
+      pkg = codex;
+      bin = "codex";
+      profile = "codex";
+      extraArgs = [ "--dangerously-bypass-approvals-and-sandbox" ];
+    })
     herdr
     hunk
 
