@@ -3,42 +3,8 @@
 # config (desktop environment, GTK, xdg mime, etc.) on top.
 { pkgs, lib, ... }:
 let
-  # Agents run inside a nono sandbox (profiles in ./nono/profiles). The
-  # sandboxed package keeps the real package's other files (completions,
-  # helper binaries) but replaces bin/<bin> with a wrapper, and keeps the raw
-  # binary as bin/<bin>-unsandboxed as a deliberate escape hatch.
-  runSandboxed = pkgs.writeShellApplication {
-    name = "run-sandboxed";
-    runtimeInputs = [
-      pkgs.nono
-      # run-sandboxed.sh calls `git rev-parse --git-common-dir` to find a
-      # worktree's shared .git dir outside the cwd and grant it to the sandbox.
-      pkgs.git
-    ];
-    text = builtins.readFile ./nono/run-sandboxed.sh;
-  };
-  sandboxed =
-    {
-      pkg,
-      bin,
-      profile,
-      extraArgs ? [ ],
-      env ? { },
-    }:
-    pkgs.symlinkJoin {
-      name = "${bin}-sandboxed";
-      paths = [ pkg ];
-      postBuild = ''
-        rm "$out/bin/${bin}"
-        ln -s ${pkg}/bin/${bin} "$out/bin/${bin}-unsandboxed"
-        cat > "$out/bin/${bin}" <<EOF
-        #!${pkgs.runtimeShell}
-        ${lib.concatStrings (lib.mapAttrsToList (k: v: "export ${k}=${lib.escapeShellArg v}\n") env)}
-        exec ${runSandboxed}/bin/run-sandboxed ${profile} ${pkg}/bin/${bin} ${lib.escapeShellArgs extraArgs} "\$@"
-        EOF
-        chmod +x "$out/bin/${bin}"
-      '';
-    };
+  # Wraps an agent package so `bin` runs inside a nono sandbox.
+  sandboxed = import ./nono/sandboxed.nix { inherit pkgs lib; };
 in
 {
   home.username = "colby";
