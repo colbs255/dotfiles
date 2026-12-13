@@ -1,0 +1,22 @@
+{
+  "extends": "default",
+  "meta": {
+    "name": "agent",
+    "description": "Shared base for coding agents: project dir read-write, Nix toolchain, no host IPC"
+  },
+  "groups": {
+    "include": ["nix_runtime", "git_config"]
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "filesystem": {
+    "read": ["/etc/nix", "/etc/static", "/run/current-system", "/etc/profiles"],
+    "allow": ["$XDG_CACHE_HOME/nix", "/tmp"],
+    "unix_socket": ["/nix/var/nix/daemon-socket/socket"]
+  },
+  "linux": {
+    "isolate": { "mounts": true, "ipc": true },
+    "af_unix_mediation": "pathname"
+  }
+}

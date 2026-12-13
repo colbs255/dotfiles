@@ -1,0 +1,10 @@
+{
+  "extends": "agent",
+  "meta": {
+    "name": "codex",
+    "description": "OpenAI Codex CLI"
+  },
+  "filesystem": {
+    "allow": ["$HOME/.codex"]
+  }
+}

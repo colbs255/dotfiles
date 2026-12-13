@@ -1,7 +1,11 @@
 # Cross-platform home-manager config: shared across NixOS and macOS.
 # Imported by ./home-linux.nix / ./home-darwin.nix, which add OS-specific
 # config (desktop environment, GTK, xdg mime, etc.) on top.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  # Wraps an agent package so `bin` runs inside a nono sandbox.
+  sandboxed = import ./nono/sandboxed.nix { inherit pkgs lib; };
+in
 {
   home.username = "colby";
 
@@ -33,6 +37,7 @@
     # Only the config file is managed here (not the whole gh/ dir) so that
     # hosts.yml stays a regular writable file for `gh auth login` to use.
     "gh/config.yml".source = ./gh/config.yml;
+    "nono/profiles".source = ./nono/profiles;
   };
 
   home.file.".bash_profile".source = ./bash/.bash_profile;
@@ -79,8 +84,21 @@
     delta
 
     # AI / agent tooling
-    claude-code
-    codex
+    nono
+    # nono is the only boundary: the agents' own permission prompts and
+    # built-in sandboxes are switched off inside it.
+    (sandboxed {
+      pkg = claude-code;
+      bin = "claude";
+      profile = "claude";
+      extraArgs = [ "--dangerously-skip-permissions" ];
+    })
+    (sandboxed {
+      pkg = codex;
+      bin = "codex";
+      profile = "codex";
+      extraArgs = [ "--dangerously-bypass-approvals-and-sandbox" ];
+    })
     herdr
     hunk
 

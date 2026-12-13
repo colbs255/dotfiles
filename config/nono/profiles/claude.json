@@ -1,0 +1,14 @@
+{
+  "extends": "agent",
+  "meta": {
+    "name": "claude",
+    "description": "Claude Code"
+  },
+  "groups": {
+    "include": ["claude_code_linux", "claude_cache_linux"]
+  },
+  "filesystem": {
+    "allow": ["$HOME/.claude"],
+    "allow_file": ["~/.claude.json"]
+  }
+}
