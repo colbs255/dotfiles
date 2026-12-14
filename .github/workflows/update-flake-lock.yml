@@ -1,0 +1,48 @@
+name: update flake.lock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    name: Update flake.lock
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # Always branch from main, even if dispatched from another branch
+        ref: main
+        # A PAT rather than GITHUB_TOKEN, so the pushed branch and PR trigger validate.yml
+        token: ${{ secrets.FLAKE_UPDATE_TOKEN }}
+    - name: Install Nix
+      uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 # v36
+    - name: Update flake.lock
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git switch -c pr-bot/flake-update
+        nix flake update --commit-lock-file --option commit-lockfile-summary "Update flake.lock"
+    - name: Open or update PR
+      env:
+        GH_TOKEN: ${{ secrets.FLAKE_UPDATE_TOKEN }}
+      run: |
+        if git diff --quiet origin/main -- flake.lock; then
+          echo "flake.lock already up to date"
+          exit 0
+        fi
+        git push --force origin pr-bot/flake-update
+        body="$(git log -1 --format=%b)"
+        if [ "$(gh pr view pr-bot/flake-update --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+          gh pr edit pr-bot/flake-update --body "$body"
+        else
+          gh pr create --base main --head pr-bot/flake-update --title "Update flake.lock" --body "$body"
+        fi

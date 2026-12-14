@@ -24,6 +24,10 @@ and macOS. `flake.nix` exposes:
 
 ## Updating
 
+`.github/workflows/update-flake-lock.yml` (manual trigger: `gh workflow run
+update-flake-lock.yml`) does this in CI and opens (or refreshes) a
+`pr-bot/flake-update` PR. To update locally instead:
+
 1. Run `just update` and commit the changes.
 2. Run `just build-system` to verify system
 3. Run `just build-home` to verify home
