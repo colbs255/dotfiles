@@ -21,8 +21,6 @@ jobs:
       with:
         # Always branch from main, even if dispatched from another branch
         ref: main
-        # A PAT rather than GITHUB_TOKEN, so the pushed branch and PR trigger validate.yml
-        token: ${{ secrets.FLAKE_UPDATE_TOKEN }}
     - name: Install Nix
       uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 # v36
     - name: Update flake.lock
@@ -33,7 +31,9 @@ jobs:
         nix flake update --commit-lock-file --option commit-lockfile-summary "Update flake.lock"
     - name: Open or update PR
       env:
-        GH_TOKEN: ${{ secrets.FLAKE_UPDATE_TOKEN }}
+        # PRs opened with github.token don't trigger validate.yml; close and
+        # reopen the PR to run checks
+        GH_TOKEN: ${{ github.token }}
       run: |
         if git diff --quiet origin/main -- flake.lock; then
           echo "flake.lock already up to date"
