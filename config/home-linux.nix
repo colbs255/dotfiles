@@ -82,7 +82,7 @@
     freecad
 
     # Editors / IDEs
-    jetbrains.idea
+    intellij-idea
 
     # Creative / CAD
     godot
