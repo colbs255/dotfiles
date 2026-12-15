@@ -26,7 +26,8 @@ and macOS. `flake.nix` exposes:
 
 `.github/workflows/update-flake-lock.yml` (runs weekly, Mondays 06:00 UTC;
 manual trigger: `gh workflow run update-flake-lock.yml`) does this in CI and
-opens (or refreshes) a `pr-bot/flake-update` PR. To update locally instead:
+opens (or refreshes) a `pr-bot/flake-update` PR with auto-merge enabled, so it
+merges once "Validate configs" passes. To update locally instead:
 
 1. Run `just update` and commit the changes.
 2. Run `just build-system` to verify system
