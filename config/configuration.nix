@@ -9,6 +9,8 @@
   # Bootloader
   boot.loader.timeout = 1;
   boot.loader.systemd-boot.enable = true;
+  # /boot is only 512M; keep old kernels/initrds from filling it up
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nixos"; # Define your hostname.
@@ -92,6 +94,11 @@
     "nix-command"
     "flakes"
   ];
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
   environment.systemPackages = with pkgs; [
     vim
   ];
