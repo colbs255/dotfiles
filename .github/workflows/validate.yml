@@ -23,6 +23,9 @@ jobs:
       uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 # v36
     - name: Nix flake check
       run: nix flake check
+    # flake check ignores homeConfigurations, so build it explicitly
+    - name: Build home config
+      run: nix build '.#homeConfigurations."colby@nixos".activationPackage' --no-link
     - name: Nix format
       run: nix fmt -- --ci
     - name: Lint lua, shell, umbriel and noctalia configs
