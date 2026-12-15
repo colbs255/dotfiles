@@ -62,3 +62,6 @@ jobs:
         else
           gh pr create --base main --head pr-bot/flake-update --title "Update flake.lock" --body "$body"
         fi
+        # Merge once the required "Validate configs" check passes
+        # (needs "Allow auto-merge" enabled in the repo settings)
+        gh pr merge pr-bot/flake-update --auto --squash
