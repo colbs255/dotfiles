@@ -25,5 +25,5 @@ jobs:
       run: nix flake check
     - name: Nix format
       run: nix fmt -- --ci
-    - name: Lint lua and shell
+    - name: Lint lua, shell, umbriel and noctalia configs
       run: nix develop --command just lint

@@ -68,6 +68,11 @@
             pkgs.shellcheck
             pkgs.fd
             pkgs.home-manager
+          ]
+          # Desktop config validators (Linux-only packages)
+          ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            pkgs.umbriel
+            pkgs.noctalia
           ];
         };
       });
