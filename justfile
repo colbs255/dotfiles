@@ -4,6 +4,14 @@ build-system:
     sudo nixos-rebuild switch --flake .
 update:
     nix flake update
+# Pull the latest main and apply it. macOS has no NixOS system config.
+[linux]
+upgrade: pull build-system build-home
+[macos]
+upgrade: pull build-home
+pull:
+    git switch main
+    git pull --ff-only
 format:
     nix fmt
     stylua config
