@@ -8,7 +8,7 @@ center = []
 end = ["network", "bluetooth", "volume", "clock"]
 margin_ends = 20
 margin_edge = 6
-scale = 1.25
+scale = "nope"
 widget_spacing = 18
 # No bar strip: widgets sit directly on the wallpaper.
 background_opacity = 0.0
