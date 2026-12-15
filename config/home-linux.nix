@@ -81,9 +81,6 @@
     # freecad has no aarch64-darwin build in nixpkgs
     freecad
 
-    # Editors / IDEs
-    intellij-idea
-
     # Creative / CAD
     godot
     inkscape
