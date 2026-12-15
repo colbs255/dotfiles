@@ -2,6 +2,9 @@ name: update flake.lock
 
 on:
   workflow_dispatch:
+  schedule:
+    # Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
 
 # Pushes and PRs use a GitHub App token (so validate.yml runs on the PR);
 # github.token only needs to read
