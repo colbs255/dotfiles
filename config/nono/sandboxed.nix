@@ -15,6 +15,15 @@ let
     ];
     text = builtins.readFile ./run-sandboxed.sh;
   };
+  # gh can't read ~/.config/gh inside the sandbox (hosts.yml holds your own
+  # token), so point it at a read-only copy of just config.yml. Auth comes
+  # from the GH_TOKEN placeholder nono sets.
+  ghConfigDir = pkgs.linkFarm "gh-sandbox-config" [
+    {
+      name = "config.yml";
+      path = ../gh/config.yml;
+    }
+  ];
   sandboxed =
     {
       pkg,
@@ -33,6 +42,7 @@ let
         # Tells herdr which agent's detection to use: the pane's foreground
         # process is the sandbox wrapper, not the agent. Harmless elsewhere.
         export HERDR_AGENT=${bin}
+        export GH_CONFIG_DIR=${ghConfigDir} GH_NO_UPDATE_NOTIFIER=1
         exec ${runSandboxed}/bin/run-sandboxed ${profile} ${pkg}/bin/${bin} ${lib.escapeShellArgs extraArgs} "\$@"
         EOF
         chmod +x "$out/bin/${bin}"

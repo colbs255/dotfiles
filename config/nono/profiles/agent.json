@@ -2,7 +2,7 @@
   "extends": "default",
   "meta": {
     "name": "agent",
-    "description": "Shared base for coding agents: project dir read-write, Nix toolchain, no host IPC"
+    "description": "Shared base for coding agents: project dir read-write, Nix toolchain, no host IPC, GitHub via the gh-agent App"
   },
   "groups": {
     "include": ["nix_runtime", "git_config"]
@@ -13,7 +13,38 @@
   "filesystem": {
     "read": ["/etc/nix", "/etc/static", "/run/current-system", "/etc/profiles"],
     "allow": ["$XDG_CACHE_HOME/nix", "/tmp"],
+    "deny": ["$HOME/.config/gh-agent"],
     "unix_socket": ["/nix/var/nix/daemon-socket/socket"]
+  },
+  "network": {
+    "allow_domain": ["*"],
+    "credentials": ["github_api", "github_git"],
+    "custom_credentials": {
+      "github_api": {
+        "upstream": "https://api.github.com",
+        "credential_key": "cmd://gh_agent_token",
+        "env_var": "GH_TOKEN",
+        "credential_format": "token {}"
+      },
+      "github_git": {
+        "upstream": "https://github.com",
+        "credential_key": "cmd://gh_agent_basic",
+        "env_var": "GITHUB_GIT_TOKEN",
+        "inject_mode": "basic_auth"
+      }
+    }
+  },
+  "credential_capture": {
+    "gh_agent_token": {
+      "command": ["gh-agent-token"],
+      "timeout_secs": 15,
+      "cache_ttl_secs": 1800
+    },
+    "gh_agent_basic": {
+      "command": ["gh-agent-token", "--basic"],
+      "timeout_secs": 15,
+      "cache_ttl_secs": 1800
+    }
   },
   "linux": {
     "isolate": { "mounts": true, "ipc": true },

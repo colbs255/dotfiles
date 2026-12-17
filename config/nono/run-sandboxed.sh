@@ -34,6 +34,12 @@ if common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); 
     esac
 fi
 
+# ssh can't reach GitHub from inside the sandbox, so send GitHub remotes over
+# HTTPS, where nono's proxy injects the gh-agent App token (see agent.json).
+export GIT_CONFIG_COUNT=2
+export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=git@github.com:
+export GIT_CONFIG_KEY_1=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_1=ssh://git@github.com/
+
 # Without job control, bash gives background jobs /dev/null as stdin unless
 # it's redirected explicitly; nono needs the terminal.
 nono run "${args[@]}" -- "$real" "$@" <&0 &

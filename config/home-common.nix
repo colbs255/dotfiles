@@ -89,6 +89,18 @@ in
 
     # AI / agent tooling
     nono
+    # Mints GitHub App tokens for the sandboxed agents' push/PR access; nono
+    # runs it outside the sandbox (see nono/profiles/agent.json).
+    (writeShellApplication {
+      name = "gh-agent-token";
+      runtimeInputs = [
+        openssl
+        curl
+        jq
+        coreutils
+      ];
+      text = builtins.readFile ./nono/gh-agent-token.sh;
+    })
     # nono is the only boundary: the agents' own permission prompts and
     # built-in sandboxes are switched off inside it.
     (sandboxed {
