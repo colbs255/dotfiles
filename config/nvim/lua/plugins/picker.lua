@@ -1,9 +1,5 @@
 return {
     "folke/snacks.nvim",
-    -- Load eagerly so snacks replaces vim.ui.select / vim.ui.input at startup
-    -- (otherwise `keys` makes it lazy and code actions use the builtin select).
-    priority = 1000,
-    lazy = false,
     keys = {
         -- stylua: ignore start
         { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
