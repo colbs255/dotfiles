@@ -1,14 +1,15 @@
--- blink.cmp comes from nixpkgs (see xdg.dataFile in config/home-common.nix),
--- which ships the prebuilt Rust fuzzy matcher, so lazy.nvim doesn't need to
--- download a binary or build one with cargo.
 return {
     "saghen/blink.cmp",
-    dir = vim.fn.stdpath("data") .. "/blink.cmp",
+    -- Release tags let blink download its prebuilt Rust fuzzy matcher.
+    version = "1.*",
     -- Load eagerly so its plugin/ file registers LSP capabilities via
     -- vim.lsp.config("*") before any server starts.
     lazy = false,
     opts = {
-        keymap = { preset = "default" },
+        keymap = {
+            preset = "enter",
+            ["<C-y>"] = { "select_and_accept" },
+        },
         completion = {
             documentation = { auto_show = true, auto_show_delay_ms = 300 },
         },
@@ -16,6 +17,5 @@ return {
         sources = {
             default = { "lsp", "path", "snippets", "buffer" },
         },
-        fuzzy = { implementation = "rust" },
     },
 }

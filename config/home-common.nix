@@ -40,10 +40,6 @@ in
     "nono/profiles".source = ./nono/profiles;
   };
 
-  # Nix builds blink.cmp's Rust fuzzy lib; lazy.nvim loads it from here via
-  # `dir` (see nvim/lua/plugins/completion.lua).
-  xdg.dataFile."nvim/blink.cmp".source = pkgs.vimPlugins.blink-cmp;
-
   home.file.".bash_profile".source = ./bash/.bash_profile;
   # Only these paths are managed, not the whole ~/.claude dir.
   home.file.".claude/settings.json".source = ./claude/settings.json;
