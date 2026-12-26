@@ -63,6 +63,16 @@
     };
   };
 
+  # Rebuilds from main on GitHub, not the local checkout. The system upgrades on
+  # its own timer, see ./configuration.nix
+  services.home-manager.autoUpgrade = {
+    enable = true;
+    useFlake = true;
+    flakeUrl = "github:colbs255/dotfiles#colby@nixos";
+    # flake.lock is updated on Mondays, so run the day after
+    frequency = "Tue 04:00";
+  };
+
   home.packages = with pkgs; [
     # Umbriel / Wayland desktop
     noctalia

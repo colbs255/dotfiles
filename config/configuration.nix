@@ -99,6 +99,15 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+  # Rebuilds from main on GitHub, not the local checkout. Home Manager upgrades
+  # on its own timer, see ./home-linux.nix
+  system.autoUpgrade = {
+    enable = true;
+    flake = "github:colbs255/dotfiles";
+    upgrade = false; # Only updates channels; versions come from flake.lock
+    # flake.lock is updated on Mondays, so run the day after
+    dates = "Tue 04:00";
+  };
   environment.systemPackages = with pkgs; [
     vim
   ];
