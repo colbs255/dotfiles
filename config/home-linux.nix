@@ -1,6 +1,6 @@
 # Linux home-manager config: home-common.nix plus the Umbriel/Noctalia desktop
 # stack, GTK theming, and packages/xdg entries that don't apply (or don't
-# build) on macOS.
+# build) on macOS. Loaded by the NixOS config via the home-manager module.
 { pkgs, ... }:
 {
   imports = [

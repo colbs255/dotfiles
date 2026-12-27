@@ -23,14 +23,14 @@
         darwinSystem
       ];
 
+      # Add firefox extensions to our packages (empty on Darwin: firefox isn't packaged there)
+      overlayFor = system: final: prev: {
+        firefox-extensions = inputs.firefox-addons.packages.${system} or { };
+      };
+
       pkgsFor =
         system:
-        nixpkgs.legacyPackages.${system}.extend (
-          final: prev: {
-            # Add firefox extensions to our packages (empty on Darwin: firefox isn't packaged there)
-            firefox-extensions = inputs.firefox-addons.packages.${system} or { };
-          }
-        )
+        nixpkgs.legacyPackages.${system}.extend (overlayFor system)
         // {
           config = {
             allowUnfree = true;
@@ -47,14 +47,19 @@
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = linuxSystem;
-        modules = [ ./config/configuration.nix ];
+        modules = [
+          ./config/configuration.nix
+          inputs.home-manager.nixosModules.home-manager
+          {
+            nixpkgs.overlays = [ (overlayFor linuxSystem) ];
+            # Use the system's nixpkgs (config and overlays) for home packages too
+            home-manager.useGlobalPkgs = true;
+            home-manager.users.colby = ./config/home-linux.nix;
+          }
+        ];
       };
 
-      homeConfigurations."colby@nixos" = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = pkgsBySystem.${linuxSystem};
-        modules = [ ./config/home-linux.nix ];
-      };
-
+      # macOS has no NixOS system to plug into, so home-manager runs standalone there.
       homeConfigurations."colby@macbook" = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = pkgsBySystem.${darwinSystem};
         modules = [ ./config/home-darwin.nix ];
