@@ -43,11 +43,11 @@ merges once "Validate configs" passes. To update locally instead:
 - `just check-build` — build this machine's config without activating it (no sudo)
 - `just build` — build and activate: system + user config on NixOS (sudo), user
   config on macOS
-- `just test-system` — NixOS only: like `build`, but no boot entry and reverts on reboot (sudo)
+- `just test` — NixOS only: like `build`, but no boot entry and reverts on reboot (sudo)
 
 Always run `just check-build` after editing anything under `config/` to verify it
 builds before considering a config change done. Leave activating it to the user:
-on NixOS, `build` and `test-system` touch the whole machine and need sudo.
+on NixOS, `build` and `test` touch the whole machine and need sudo.
 
 ## Formatting / lint
 
