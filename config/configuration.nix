@@ -24,6 +24,11 @@
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
 
+  services.getty = {
+    extraArgs = [ "--skip-login" ];
+    loginOptions = "-p -- colby";
+  };
+
   # Devices
   services.devmon.enable = true;
   services.gvfs.enable = true;
