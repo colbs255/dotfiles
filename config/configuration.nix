@@ -71,7 +71,6 @@
   # plaintext files). We log in on the TTY, so the "login" PAM service unlocks
   # the keyring with the login password.
   services.gnome.gnome-keyring.enable = true;
-  security.pam.services.login.enableGnomeKeyring = true;
   # Keep programs.ssh.startAgent above; gcr-ssh-agent conflicts with it.
   services.gnome.gcr-ssh-agent.enable = false;
 
