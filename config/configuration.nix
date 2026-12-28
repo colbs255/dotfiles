@@ -111,6 +111,16 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
+  # Apply whatever is on main (CI keeps flake.lock fresh); takes effect on next reboot
+  system.autoUpgrade = {
+    enable = true;
+    flake = "github:colbs255/dotfiles";
+    upgrade = false; # flake.lock pins versions; no channels to update
+    operation = "boot";
+    dates = "daily";
+  };
+
   environment.systemPackages = with pkgs; [
     vim
   ];
