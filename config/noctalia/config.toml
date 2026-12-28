@@ -31,16 +31,12 @@ save_to_file = false
 [shell.window_switcher]
 style = "compact"
 
-# Open every panel mid-screen, like the launcher and clipboard. Under the
-# transparent bar they'd unroll from an invisible edge, and "attached" ones
-# (the session and wallpaper default) inherit its 0 opacity as their background.
+# Float the panels: "attached" ones inherit the bar's 0 opacity as their
+# background.
 [shell.panel]
 control_center_placement = "floating"
-control_center_position = "center"
 session_placement = "floating"
-session_position = "center"
 wallpaper_placement = "floating"
-wallpaper_position = "center"
 
 # Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
 # alongside the default arrow keys.
