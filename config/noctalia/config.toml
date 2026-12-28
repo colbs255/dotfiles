@@ -25,6 +25,8 @@ categories = false
 
 [shell.screenshot]
 directory = "~/Downloads"
+# The editor's Copy also applies this default, so leave it off: only Save writes a file.
+save_to_file = false
 
 [shell.window_switcher]
 style = "compact"
