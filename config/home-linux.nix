@@ -90,7 +90,6 @@
     mpv
 
     # Misc
-    localsend
     nerd-fonts.jetbrains-mono
   ];
 }

@@ -63,6 +63,7 @@
 
   programs.umbriel.enable = true;
   programs.steam.enable = true;
+  programs.localsend.enable = true;
   hardware.enableRedistributableFirmware = true;
   hardware.graphics = {
     enable = true;
