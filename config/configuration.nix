@@ -7,7 +7,8 @@
   ];
 
   # Bootloader
-  boot.loader.timeout = 1;
+  # Menu is hidden; hold Space during boot to show it
+  boot.loader.timeout = 0;
   boot.loader.systemd-boot.enable = true;
   # /boot is only 512M; keep old kernels/initrds from filling it up
   boot.loader.systemd-boot.configurationLimit = 5;
