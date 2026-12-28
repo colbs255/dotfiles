@@ -23,6 +23,9 @@ polkit_agent = true
 layout = "simple"
 categories = false
 
+[shell.screenshot]
+directory = "~/Downloads"
+
 [shell.window_switcher]
 style = "compact"
 

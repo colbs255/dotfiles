@@ -74,6 +74,9 @@
 "Mod+Shift+S" = { action = "window-toggle-scratchpad main", repeat = false }
 "Mod+Grave" = { action = "scratchpad-toggle quake", repeat = false }
 
+# Region screenshot, then annotate; Enter copies and saves to ~/Downloads.
+"Mod+P" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
+
 # Escape hatch when a fullscreen app or VM grabs the keyboard.
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
