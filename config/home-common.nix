@@ -46,15 +46,6 @@ in
   home.file.".claude/commands".source = ./claude/commands;
   home.file.".claude/skills".source = ./claude/skills;
 
-  nix = {
-    package = pkgs.nix;
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
-  programs.home-manager.enable = true;
-
   home.packages = with pkgs; [
     # Editors / IDEs
     neovim

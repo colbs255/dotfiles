@@ -1,9 +1,19 @@
 # macOS home-manager config: home-common.nix plus mac-specific config.
-{ lib, ... }:
+{ pkgs, lib, ... }:
 {
   imports = [ ./home-common.nix ];
 
   home.homeDirectory = "/Users/colby";
+
+  # Standalone home-manager only: on NixOS, configuration.nix handles these.
+  nix = {
+    package = pkgs.nix;
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
+  programs.home-manager.enable = true;
 
   xdg.configFile.alacritty.source = ./alacritty;
   xdg.configFile.rex.source = ./rex;

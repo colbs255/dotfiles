@@ -19,4 +19,4 @@ git clone git@github.com:colbs255/dotfiles.git ~/dotfiles
 '
 
 cd ~/dotfiles
-nix develop --command bash -c 'just build-home'
+nix develop --command bash -c 'just build'

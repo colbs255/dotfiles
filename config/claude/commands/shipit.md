@@ -7,7 +7,7 @@ Progress:
 - [ ] PR exists
 - [ ] Synced with main, no conflicts
 - [ ] just format / just lint clean
-- [ ] just build-home passes (if config/ changed)
+- [ ] just check-build passes (if config/ changed)
 - [ ] Checks green
 - [ ] Merged
 ```
@@ -31,9 +31,8 @@ Run `just format` and `just lint`. Fix anything flagged, then push.
 
 ## 4. Verify the build
 
-If anything under `config/` changed in steps 2-3, run `just build-home` before continuing.
-Also run `just build-system` if `config/configuration.nix` or
-`config/hardware-configuration.nix` changed.
+If anything under `config/` changed in steps 2-3, run `just check-build` before continuing.
+It builds without activating; the user applies it.
 
 ## 5. Wait for checks
 
