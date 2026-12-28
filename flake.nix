@@ -23,22 +23,16 @@
         darwinSystem
       ];
 
-      # Add firefox extensions to our packages (empty on Darwin: firefox isn't packaged there)
-      overlayFor = system: final: prev: {
-        firefox-extensions = inputs.firefox-addons.packages.${system} or { };
-      };
-
       pkgsFor =
         system:
-        nixpkgs.legacyPackages.${system}.extend (overlayFor system)
+        nixpkgs.legacyPackages.${system}
         // {
           config = {
             allowUnfree = true;
           };
         };
 
-      # Computed once per system so nix flake show/check don't redo the
-      # pkgs.extend above for every output that needs it.
+      # Computed once per system and shared by every output that needs it.
       pkgsBySystem = nixpkgs.lib.genAttrs systems pkgsFor;
 
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f pkgsBySystem.${system});
@@ -51,7 +45,12 @@
           ./config/configuration.nix
           inputs.home-manager.nixosModules.home-manager
           {
-            nixpkgs.overlays = [ (overlayFor linuxSystem) ];
+            # Add firefox extensions to our packages
+            nixpkgs.overlays = [
+              (final: prev: {
+                firefox-extensions = inputs.firefox-addons.packages.${linuxSystem};
+              })
+            ];
             # Use the system's nixpkgs (config and overlays) for home packages too
             home-manager.useGlobalPkgs = true;
             home-manager.users.colby = ./config/home-linux.nix;
