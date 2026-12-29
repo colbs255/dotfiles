@@ -40,7 +40,6 @@ in
     "nono/profiles".source = ./nono/profiles;
   };
 
-  home.file.".bash_profile".source = ./bash/.bash_profile;
   # Only these paths are managed, not the whole ~/.claude dir.
   home.file.".claude/settings.json".source = ./claude/settings.json;
   home.file.".claude/commands".source = ./claude/commands;
