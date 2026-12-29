@@ -1,7 +1,29 @@
 # Linux home-manager config: home-common.nix plus the Umbriel/Noctalia desktop
 # stack, GTK theming, and packages/xdg entries that don't apply (or don't
 # build) on macOS. Loaded by the NixOS config via the home-manager module.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  # Every type Helix's desktop entry claims. Neovim's claims the same ones, so
+  # without an explicit default Helix can win. Other text types (markdown,
+  # JSON, ...) fall back to text/plain.
+  textMimeTypes = [
+    "text/plain"
+    "text/english"
+    "text/x-makefile"
+    "text/x-c++hdr"
+    "text/x-c++src"
+    "text/x-chdr"
+    "text/x-csrc"
+    "text/x-java"
+    "text/x-moc"
+    "text/x-pascal"
+    "text/x-tcl"
+    "text/x-tex"
+    "text/x-c"
+    "text/x-c++"
+    "application/x-shellscript"
+  ];
+in
 {
   imports = [
     ./home-common.nix
@@ -25,7 +47,8 @@
       "application/x-extension-xhtml" = [ "firefox.desktop" ];
       "application/x-extension-xht" = [ "firefox.desktop" ];
       "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ];
-    };
+    }
+    // lib.genAttrs textMimeTypes (_: [ "org.neovim.nvim.desktop" ]);
   };
 
   xdg.configFile = {
