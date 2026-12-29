@@ -14,8 +14,6 @@
         wallpaper = {
           path = "${./wallpapers/desktop/desktop.png}";
           fill_mode = "crop";
-          blur = 0.5;
-          tint = 0.3;
         };
       };
       keyboard.options = "ctrl:nocaps";
