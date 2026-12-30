@@ -89,11 +89,11 @@ builtin_ids = ["luciole"]
 enabled = false
 
 [widget.network]
-show_label = false
+peek = true
 
-# peek slides the value out on hover.
 [widget.volume]
 peek = true
 
 [widget.bluetooth]
-show_label = false
+show_label = true
+peek = true
