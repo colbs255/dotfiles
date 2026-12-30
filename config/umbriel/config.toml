@@ -38,6 +38,11 @@ enabled = false
 [appearance.blur]
 radius = 3
 
+[overview]
+workspace_wallpaper = false
+close_buttons = false
+shortcut_keys = "fjdkslaghe"
+
 [colors.border]
 focused = "#33ccffee"
 unfocused = "#595959aa"
