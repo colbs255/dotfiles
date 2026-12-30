@@ -72,6 +72,20 @@
     libnotify
     wl-clipboard
 
+    # Bitwarden vault picker, bound to Mod+B in Umbriel.
+    (writeShellApplication {
+      name = "bw-pick";
+      runtimeInputs = [
+        bitwarden-cli
+        fzf
+        jq
+        libnotify
+        util-linux # setsid
+        wl-clipboard
+      ];
+      text = builtins.readFile ./bitwarden/bw-pick.sh;
+    })
+
     # File / doc viewers
     luciole
     zathura
