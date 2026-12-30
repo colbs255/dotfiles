@@ -15,7 +15,6 @@ in
     lazygit.source = ./lazygit;
     ideavim.source = ./ideavim;
     nvim.source = ./nvim;
-    helix.source = ./helix;
     fish.source = ./fish;
     bat.source = ./bat;
     git.source = ./git;
@@ -49,7 +48,6 @@ in
   home.packages = with pkgs; [
     # Editors / IDEs
     neovim
-    helix
 
     # Shell / terminal / CLI
     fish
