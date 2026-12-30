@@ -15,6 +15,10 @@ local ensure_installed = {
 -- Filetypes to skip treesitter-based indent for (the built-in indenter is better here).
 local indent_disabled = { python = true, css = true }
 
+-- Treesitter parses the whole file, which freezes the editor on big ones.
+-- Above this size, keep the built-in regex highlighting instead.
+local max_filesize = 1.5 * 1024 * 1024 -- bytes
+
 return {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
@@ -27,6 +31,12 @@ return {
         vim.api.nvim_create_autocmd("FileType", {
             callback = function(args)
                 if args.match == "help" then
+                    return
+                end
+
+                if vim.fn.getfsize(vim.api.nvim_buf_get_name(args.buf)) > max_filesize then
+                    -- Neovim's own ftplugins already started it for lua and markdown.
+                    vim.treesitter.stop(args.buf)
                     return
                 end
 
