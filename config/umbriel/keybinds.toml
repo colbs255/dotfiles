@@ -37,8 +37,8 @@
 "Mod+Shift+Tab" = "column-focus-tab-previous"
 
 "Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
+"Mod+J" = { action = "window-focus-or-workspace-down", repeat = false }
+"Mod+K" = { action = "window-focus-or-workspace-up", repeat = false }
 "Mod+L" = "window-focus-right"
 "Mod+Shift+H" = "column-move-left"
 "Mod+Shift+J" = "window-move-down"
