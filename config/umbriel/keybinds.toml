@@ -37,8 +37,6 @@
 "Mod+Shift+Tab" = "column-focus-tab-previous"
 
 "Mod+H" = "window-focus-left"
-# Past the end of the column, J/K carry on to the next/previous workspace. No
-# repeat, so holding the key doesn't race through workspaces.
 "Mod+J" = { action = "window-focus-or-workspace-down", repeat = false }
 "Mod+K" = { action = "window-focus-or-workspace-up", repeat = false }
 "Mod+L" = "window-focus-right"
