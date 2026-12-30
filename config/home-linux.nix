@@ -30,6 +30,10 @@
 
   xdg.configFile = {
     umbriel.source = ./umbriel;
+    "hypr/hyprland.lua".source = ./hypr/hyprland.lua;
+    # Caelestia themes other apps by overwriting their configs (GTK, htop, ...),
+    # which would clash with the ones managed here, so all of that is off.
+    "caelestia/cli.json".source = ./caelestia/cli.json;
     noctalia.source = ./noctalia;
     wallpapers.source = ./wallpapers;
     foot.source = ./foot;
@@ -66,6 +70,8 @@
   home.packages = with pkgs; [
     # Umbriel / Wayland desktop
     noctalia
+    caelestia-shell # Hyprland session
+    caelestia-cli
     foot
     libnotify
     wl-clipboard

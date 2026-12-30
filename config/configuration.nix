@@ -63,6 +63,14 @@
   };
 
   programs.umbriel.enable = true;
+  # Second session, running the Caelestia shell. Start it from a TTY with
+  # `start-hyprland`, after exiting Umbriel (they share one systemd user session).
+  programs.hyprland.enable = true;
+  # Umbriel's module overrides Hyprland's own portal defaults, so set them here.
+  xdg.portal.config.hyprland.default = [
+    "hyprland"
+    "gtk"
+  ];
   programs.steam.enable = true;
   programs.localsend.enable = true;
   hardware.enableRedistributableFirmware = true;
