@@ -3,15 +3,17 @@
 # See all keys with `noctalia config export full`.
 
 [bar.default]
+position = "left"
 start = ["workspaces"]
 center = []
 end = ["network", "bluetooth", "volume", "clock"]
-margin_ends = 20
-margin_edge = 6
+# Solid and flush to the screen edge, with corners curving into the desktop.
+margin_ends = 0
+margin_edge = 0
+concave_edge_corners = true
+background_opacity = 1.0
 scale = 1.25
 widget_spacing = 18
-# No bar strip: widgets sit directly on the wallpaper.
-background_opacity = 0.0
 
 [shell]
 setup_wizard_enabled = false
@@ -28,13 +30,18 @@ directory = "~/Downloads"
 # The editor's Copy also applies this default, so leave it off: only Save writes a file.
 save_to_file = false
 
+# Volume/brightness popup: vertical, on the right edge.
+[osd]
+orientation = "vertical"
+position_vertical = "center_right"
+
 [shell.window_switcher]
 style = "compact"
 
-# Float the panels: "attached" ones inherit the bar's 0 opacity as their
-# background.
+# The control center (also opened by the volume/network/bluetooth widgets) pops
+# out of the bar; the rest float.
 [shell.panel]
-control_center_placement = "floating"
+control_center_placement = "attached"
 session_placement = "floating"
 wallpaper_placement = "floating"
 
@@ -84,8 +91,9 @@ enabled = false
 [widget.network]
 show_label = false
 
+# peek slides the value out on hover.
 [widget.volume]
-show_label = false
+peek = true
 
 [widget.bluetooth]
 show_label = false
