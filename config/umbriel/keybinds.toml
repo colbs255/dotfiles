@@ -8,8 +8,7 @@
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn sh -c 'q=$(echo | noctalia dmenu -p \"G: \") && [ -n \"$q\" ] && xdg-open \"https://www.google.com/search?q=$q\"'", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
-# Tapping Mod alone; using it in a chord cancels this.
-"Mod" = "spawn noctalia msg panel-toggle control-center"
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+Shift+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold all", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold all reverse", repeat = false }
