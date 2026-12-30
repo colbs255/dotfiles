@@ -7,9 +7,9 @@ position = "left"
 start = ["control-center", "clock"]
 center = ["workspaces"]
 end = ["network", "bluetooth", "volume"]
-# Solid, flush to the screen edge, and only the middle 30% of its height: just
+# Solid, flush to the screen edge, and only the middle 42% of its height: just
 # long enough for the power menu to attach to.
-margin_ends = "35%"
+margin_ends = "29%"
 margin_edge = 0
 concave_edge_corners = true
 # The left radii are the flares where the bar meets the screen edge.
