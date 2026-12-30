@@ -42,8 +42,10 @@ lint-desktop:
 lint-umbriel:
     XDG_CONFIG_HOME="{{justfile_directory()}}/config" umbriel config validate
 # noctalia exits 0 on warnings (unknown keys, bad values), so fail on those too.
+# Except for plugin settings: plugins are downloaded at runtime, so the validator
+# never has them loaded.
 lint-noctalia:
-    out="$(noctalia config validate config/noctalia 2>&1)"; rc=$?; echo "$out"; [ "$rc" -eq 0 ] && ! echo "$out" | grep -q 'warning(s)'
+    out="$(noctalia config validate config/noctalia 2>&1)"; rc=$?; echo "$out"; [ "$rc" -eq 0 ] && ! echo "$out" | grep 'WARN' | grep -qv 'no loaded plugin with this id'
 [linux]
 clean:
     nix-collect-garbage --delete-older-than 7d

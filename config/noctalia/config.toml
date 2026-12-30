@@ -130,6 +130,17 @@ builtin_ids = ["luciole"]
 [weather]
 enabled = false
 
+# Plugins are downloaded from the official repo on first start.
+[plugins]
+enabled = ["noctalia/bitwarden"]
+
+# Vault search in the launcher: type /bw. While unlocked, any local process can
+# read the vault through the plugin's localhost API (sandboxed agents included),
+# so lock it again after 5 idle minutes.
+[plugin_settings."noctalia/bitwarden"]
+vault_timeout = "custom"
+vault_timeout_custom_minutes = 5
+
 # Nix logo, from the nixos-icons package that NixOS adds with any desktop.
 [widget.control-center]
 custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg"
