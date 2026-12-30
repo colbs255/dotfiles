@@ -94,6 +94,10 @@ builtin_ids = ["luciole"]
 [weather]
 enabled = false
 
+[widget.workspaces]
+style = "focus_hint"
+show_icons = false
+
 [widget.network]
 peek = true
 
