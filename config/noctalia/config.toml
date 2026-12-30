@@ -51,38 +51,38 @@ control_center_placement = "attached"
 session_placement = "attached"
 wallpaper_placement = "floating"
 
-# Power menu: one flat column. The number keys still work, just without badges.
+# Power menu: one column, with letter shortcuts (e = exit, p = power off).
 [shell.session]
 grid = true
 grid_columns = 1
-show_shortcuts = false
+show_shortcuts = true
 
 # Listing any action replaces the defaults, so all five are spelled out.
 [[shell.session.actions]]
 action = "lock"
-shortcut = "1"
-variant = "ghost"
+shortcut = "l"
+variant = "default"
 
 [[shell.session.actions]]
 action = "logout"
-shortcut = "2"
-variant = "ghost"
+shortcut = "e"
+variant = "default"
 
 [[shell.session.actions]]
 action = "lock_and_suspend"
 label = "Suspend"
-shortcut = "3"
-variant = "ghost"
+shortcut = "s"
+variant = "default"
 
 [[shell.session.actions]]
 action = "reboot"
-shortcut = "4"
-variant = "ghost"
+shortcut = "r"
+variant = "default"
 
 [[shell.session.actions]]
 action = "shutdown"
-shortcut = "5"
-variant = "ghost"
+shortcut = "p"
+variant = "default"
 
 # Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
 # alongside the default arrow keys.
