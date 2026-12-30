@@ -6,10 +6,9 @@ build:
 build:
     home-manager --extra-experimental-features nix-command --extra-experimental-features flakes switch --flake .
 # Activate without adding a boot entry; reverts on reboot. For quick iteration.
-# --no-reexec skips an extra evaluation that only checks for a newer nixos-rebuild.
 [linux]
 test:
-    sudo nixos-rebuild test --no-reexec --flake .
+    sudo nixos-rebuild test --flake .
 # Build this machine's config without activating it (no sudo needed).
 [linux]
 check-build:
