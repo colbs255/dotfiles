@@ -109,8 +109,7 @@
     "nix-command"
     "flakes"
   ];
-  # Building the options manual slows down every evaluation; use
-  # https://search.nixos.org/options instead of `man configuration.nix`
+  # Speeds up builds
   documentation.nixos.enable = false;
 
   nix.gc = {

@@ -11,9 +11,7 @@ in
 
   home.stateVersion = "23.11"; # Please read the comment before changing.
 
-  # Slows down every evaluation; use
-  # https://nix-community.github.io/home-manager/options.xhtml
-  # instead of `man home-configuration.nix`
+  # Speeds up builds
   manual.manpages.enable = false;
 
   xdg.configFile = {
