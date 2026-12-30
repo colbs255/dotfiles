@@ -24,12 +24,15 @@ widget_spacing = 18
 [shell]
 setup_wizard_enabled = false
 polkit_agent = true
+# Tint for app icons wherever colorize_icons is on.
+app_icon_color = "secondary"
 
 # Simple launcher: just a search field and results (no tabs, toolbar, or
 # category chips).
 [shell.launcher]
 layout = "simple"
 categories = false
+colorize_icons = true
 
 [shell.screenshot]
 directory = "~/Downloads"
