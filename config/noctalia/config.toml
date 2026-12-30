@@ -3,40 +3,89 @@
 # See all keys with `noctalia config export full`.
 
 [bar.default]
-start = ["workspaces"]
-center = []
-end = ["network", "bluetooth", "volume", "clock"]
-margin_ends = 20
-margin_edge = 6
-scale = 1.25
+position = "left"
+start = ["control-center", "clock"]
+center = ["workspaces"]
+end = ["network", "bluetooth", "volume"]
+# Solid, flush to the screen edge, and only the middle 42% of its height: just
+# long enough for the power menu to attach to.
+margin_ends = "29%"
+margin_edge = 0
+concave_edge_corners = true
+# The left radii are the flares where the bar meets the screen edge.
+radius_top_left = 20
+radius_bottom_left = 20
+radius_top_right = 20
+radius_bottom_right = 20
+background_opacity = 1.0
+thickness = 40
+scale = 1.4
 widget_spacing = 18
-# No bar strip: widgets sit directly on the wallpaper.
-background_opacity = 0.0
 
 [shell]
 setup_wizard_enabled = false
 polkit_agent = true
+# Tint for app icons wherever colorize_icons is on.
+app_icon_color = "secondary"
 
 # Simple launcher: just a search field and results (no tabs, toolbar, or
 # category chips).
 [shell.launcher]
 layout = "simple"
 categories = false
+colorize_icons = true
 
 [shell.screenshot]
 directory = "~/Downloads"
 # The editor's Copy also applies this default, so leave it off: only Save writes a file.
 save_to_file = false
 
+# Volume/brightness popup: vertical, on the right edge.
+[osd]
+orientation = "vertical"
+position_vertical = "center_right"
+
 [shell.window_switcher]
 style = "compact"
 
-# Float the panels: "attached" ones inherit the bar's 0 opacity as their
-# background.
+# The control center (also opened by the volume/network/bluetooth widgets) and
+# the power menu pop out of the bar; the rest float.
 [shell.panel]
-control_center_placement = "floating"
-session_placement = "floating"
+control_center_placement = "attached"
+session_placement = "attached"
 wallpaper_placement = "floating"
+
+[shell.session]
+grid = true
+grid_columns = 1
+show_shortcuts = false
+
+# Listing any action replaces the defaults, so all five are spelled out.
+[[shell.session.actions]]
+action = "lock"
+shortcut = "l"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "e"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+label = "Suspend"
+shortcut = "s"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "r"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "p"
+variant = "ghost"
 
 # Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
 # alongside the default arrow keys.
@@ -81,11 +130,20 @@ builtin_ids = ["luciole"]
 [weather]
 enabled = false
 
+# Nix logo, from the nixos-icons package that NixOS adds with any desktop.
+[widget.control-center]
+custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg"
+
+[widget.workspaces]
+style = "focus_hint"
+show_icons = false
+
 [widget.network]
-show_label = false
+peek = true
 
 [widget.volume]
-show_label = false
+peek = true
 
 [widget.bluetooth]
-show_label = false
+show_label = true
+peek = true

@@ -4,7 +4,6 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ./greeter.nix
   ];
 
   # Bootloader
@@ -77,8 +76,8 @@
   security.pam.services.noctalia = { };
 
   # Secret Service provider (gh, browsers, etc. store tokens here instead of
-  # plaintext files). greetd's PAM service includes "login", which unlocks the
-  # keyring with the login password.
+  # plaintext files). We log in on the TTY, so the "login" PAM service unlocks
+  # the keyring with the login password.
   services.gnome.gnome-keyring.enable = true;
   # Keep programs.ssh.startAgent above; gcr-ssh-agent conflicts with it.
   services.gnome.gcr-ssh-agent.enable = false;

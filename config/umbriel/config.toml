@@ -23,11 +23,14 @@ sensitivity = 0.3
 follows_mouse = "sloppy"
 
 [layout]
-gap = 10
+gap = 16
 extent_presets = [0.333, 0.5, 0.667, 1.0]
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+
+[appearance]
+corner_radius = 16
 
 [appearance.shadow]
 enabled = false
@@ -64,9 +67,9 @@ hide_when_empty = true
 match.app_id = "^quake$"
 default_scratchpad = "quake"
 default_floating = true
-# 0.995 leaves ~10px side margins on 3840px, like layout.gap (no floating gap option).
-default_floating_size = { width = 0.995, height = 0.45 }
-default_position = { anchor = "top", x = 0, y = 10 }
+# 0.992 leaves ~15px side margins on 3840px, like layout.gap (no floating gap option).
+default_floating_size = { width = 0.992, height = 0.45 }
+default_position = { anchor = "top", x = 0, y = 16 }
 
 # Blur Noctalia's bar/panels/notifications.
 [[layer_rule]]
