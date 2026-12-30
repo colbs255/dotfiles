@@ -51,7 +51,6 @@ control_center_placement = "attached"
 session_placement = "attached"
 wallpaper_placement = "floating"
 
-# Power menu: one column, with letter shortcuts (e = exit, p = power off).
 [shell.session]
 grid = true
 grid_columns = 1
