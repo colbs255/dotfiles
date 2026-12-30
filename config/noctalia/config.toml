@@ -11,8 +11,14 @@ end = ["network", "bluetooth", "volume", "clock"]
 margin_ends = 0
 margin_edge = 0
 concave_edge_corners = true
+# Square against the screen edge; only the inner corners curve.
+radius_top_left = 0
+radius_bottom_left = 0
+radius_top_right = 20
+radius_bottom_right = 20
 background_opacity = 1.0
-scale = 1.25
+thickness = 40
+scale = 1.4
 widget_spacing = 18
 
 [shell]
