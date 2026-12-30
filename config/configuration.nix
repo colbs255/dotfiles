@@ -109,6 +109,9 @@
     "nix-command"
     "flakes"
   ];
+  # Speeds up builds
+  documentation.nixos.enable = false;
+
   nix.gc = {
     automatic = true;
     dates = "weekly";

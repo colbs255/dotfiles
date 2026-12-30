@@ -11,6 +11,9 @@ in
 
   home.stateVersion = "23.11"; # Please read the comment before changing.
 
+  # Speeds up builds
+  manual.manpages.enable = false;
+
   xdg.configFile = {
     lazygit.source = ./lazygit;
     ideavim.source = ./ideavim;
