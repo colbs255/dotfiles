@@ -44,12 +44,45 @@ position_vertical = "center_right"
 [shell.window_switcher]
 style = "compact"
 
-# The control center (also opened by the volume/network/bluetooth widgets) pops
-# out of the bar; the rest float.
+# The control center (also opened by the volume/network/bluetooth widgets) and
+# the power menu pop out of the bar; the rest float.
 [shell.panel]
 control_center_placement = "attached"
-session_placement = "floating"
+session_placement = "attached"
 wallpaper_placement = "floating"
+
+# Power menu: one flat column. The number keys still work, just without badges.
+[shell.session]
+grid = true
+grid_columns = 1
+show_shortcuts = false
+
+# Listing any action replaces the defaults, so all five are spelled out.
+[[shell.session.actions]]
+action = "lock"
+shortcut = "1"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "2"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+label = "Suspend"
+shortcut = "3"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+variant = "ghost"
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "5"
+variant = "ghost"
 
 # Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
 # alongside the default arrow keys.
