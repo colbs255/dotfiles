@@ -115,6 +115,10 @@
     max-substitution-jobs = 64;
     http-connections = 128;
   };
+  # Building the options manual slows down every evaluation; use
+  # https://search.nixos.org/options instead of `man configuration.nix`
+  documentation.nixos.enable = false;
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
