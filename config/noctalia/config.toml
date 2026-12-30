@@ -4,16 +4,17 @@
 
 [bar.default]
 position = "left"
-start = ["workspaces"]
-center = []
-end = ["network", "bluetooth", "volume", "clock"]
-# Solid and flush to the screen edge, with corners curving into the desktop.
-margin_ends = 0
+start = ["control-center", "workspaces"]
+center = ["clock"]
+end = ["network", "bluetooth", "volume", "session"]
+# Solid, flush to the screen edge, and only the middle third of its height: long
+# enough for ten workspaces and for the power menu to attach along its full side.
+margin_ends = "34%"
 margin_edge = 0
 concave_edge_corners = true
-# Square against the screen edge; only the inner corners curve.
-radius_top_left = 0
-radius_bottom_left = 0
+# The left radii are the flares where the bar meets the screen edge.
+radius_top_left = 20
+radius_bottom_left = 20
 radius_top_right = 20
 radius_bottom_right = 20
 background_opacity = 1.0
@@ -125,6 +126,10 @@ builtin_ids = ["luciole"]
 
 [weather]
 enabled = false
+
+# Nix logo, from the nixos-icons package that NixOS adds with any desktop.
+[widget.control-center]
+custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg"
 
 [widget.workspaces]
 style = "focus_hint"
