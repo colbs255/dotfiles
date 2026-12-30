@@ -87,9 +87,8 @@ action = "shutdown"
 shortcut = "p"
 variant = "ghost"
 
-# Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
-# alongside the default arrow keys.
 [keybinds]
+cancel = ["Escape", "Ctrl+bracketleft"]
 down = ["Down", "Ctrl+n"]
 up = ["Up", "Ctrl+p"]
 
