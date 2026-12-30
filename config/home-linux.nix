@@ -25,6 +25,8 @@
       "application/x-extension-xhtml" = [ "firefox.desktop" ];
       "application/x-extension-xht" = [ "firefox.desktop" ];
       "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ];
+      # Other text types (source code, markdown, JSON, ...) fall back to this.
+      "text/plain" = [ "org.neovim.nvim.desktop" ];
     };
   };
 
