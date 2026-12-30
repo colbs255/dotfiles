@@ -105,10 +105,16 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    # A flake update can re-download most of the system as ~2000 mostly small
+    # paths, so fetch more at once than the defaults (16 and 25)
+    max-substitution-jobs = 64;
+    http-connections = 128;
+  };
   nix.gc = {
     automatic = true;
     dates = "weekly";

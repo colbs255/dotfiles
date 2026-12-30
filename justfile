@@ -1,14 +1,15 @@
 # Build and activate this machine's config: system + home on NixOS, home on macOS.
+# --no-reexec skips an extra evaluation that only checks for a newer nixos-rebuild.
 [linux]
 build:
-    sudo nixos-rebuild switch --flake .
+    sudo nixos-rebuild switch --no-reexec --flake .
 [macos]
 build:
     home-manager --extra-experimental-features nix-command --extra-experimental-features flakes switch --flake .
 # Activate without adding a boot entry; reverts on reboot. For quick iteration.
 [linux]
 test:
-    sudo nixos-rebuild test --flake .
+    sudo nixos-rebuild test --no-reexec --flake .
 # Build this machine's config without activating it (no sudo needed).
 [linux]
 check-build:
