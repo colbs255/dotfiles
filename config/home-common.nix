@@ -21,6 +21,7 @@ in
     fish.source = ./fish;
     bat.source = ./bat;
     git.source = ./git;
+    "direnv/direnv.toml".source = ./direnv/direnv.toml;
     tmux.source = ./tmux;
     # Only the config file is managed here (not the whole hunk/ dir) so that
     # state.json and extensions/ stay writable for hunk's own runtime use.
