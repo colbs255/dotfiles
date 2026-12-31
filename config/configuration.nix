@@ -70,17 +70,15 @@
     enable = true;
     extraPackages = with pkgs; [ intel-media-driver ];
   };
-  programs.ssh.startAgent = true;
   # Noctalia's lock screen authenticates against the "noctalia" PAM service;
   # without it PAM falls back to "other", which denies everything.
   security.pam.services.noctalia = { };
 
   # Secret Service provider (gh, browsers, etc. store tokens here instead of
   # plaintext files). We log in on the TTY, so the "login" PAM service unlocks
-  # the keyring with the login password.
+  # the keyring with the login password. Also enables gcr-ssh-agent, which
+  # saves SSH key passphrases in the keyring.
   services.gnome.gnome-keyring.enable = true;
-  # Keep programs.ssh.startAgent above; gcr-ssh-agent conflicts with it.
-  services.gnome.gcr-ssh-agent.enable = false;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
@@ -109,6 +107,9 @@
     "nix-command"
     "flakes"
   ];
+  # Speeds up builds
+  documentation.nixos.enable = false;
+
   nix.gc = {
     automatic = true;
     dates = "weekly";

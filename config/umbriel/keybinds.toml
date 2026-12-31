@@ -10,6 +10,7 @@
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+B" = { action = "spawn foot --app-id=bitwarden bw-pick", repeat = false }
+"Mod+U" = { action = "spawn noctalia msg panel-toggle colby/upgrade:panel", repeat = false }
 "Mod+Shift+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold all", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold all reverse", repeat = false }
@@ -41,8 +42,8 @@
 "Mod+K" = { action = "window-focus-or-workspace-up", repeat = false }
 "Mod+L" = "window-focus-right"
 "Mod+Shift+H" = "column-move-left"
-"Mod+Shift+J" = "window-move-down"
-"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+J" = { action = "window-move-or-workspace-down", repeat = false }
+"Mod+Shift+K" = { action = "window-move-or-workspace-up", repeat = false }
 "Mod+Shift+L" = "column-move-right"
 
 # --index is needed: a bare number means a workspace *named* that, and we only

@@ -6,7 +6,7 @@
 position = "left"
 start = ["control-center", "clock"]
 center = ["workspaces"]
-end = ["network", "bluetooth", "volume"]
+end = ["network", "bluetooth", "volume", "upgrade"]
 # Solid, flush to the screen edge, and only the middle 42% of its height: just
 # long enough for the power menu to attach to.
 margin_ends = "29%"
@@ -87,11 +87,14 @@ action = "shutdown"
 shortcut = "p"
 variant = "ghost"
 
-# Vim-style Ctrl+n/Ctrl+p navigation in the launcher and other panels,
-# alongside the default arrow keys.
 [keybinds]
+cancel = ["Escape", "Ctrl+bracketleft"]
 down = ["Down", "Ctrl+n"]
 up = ["Up", "Ctrl+p"]
+
+# Upgrade icon and panel, from config/noctalia/plugins/upgrade.
+[plugins]
+enabled = ["colby/upgrade"]
 
 # Idle: lock at 10 min, screen off at 11, suspend at 15 (seconds).
 # Overriding a behavior table drops its defaults, so action and timeout are
@@ -147,3 +150,7 @@ peek = true
 [widget.bluetooth]
 show_label = true
 peek = true
+
+# Hidden while the machine is up to date; Mod+U opens the panel either way.
+[widget.upgrade]
+type = "colby/upgrade:indicator"
