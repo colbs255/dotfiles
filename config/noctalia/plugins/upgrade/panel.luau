@@ -6,6 +6,7 @@ local state = noctalia.state.get("upgrade") or { phase = "idle" }
 local log = noctalia.state.get("log") or ""
 local showLog = nil -- nil: only shown after a failure
 local angle = 0
+local render
 
 local function request(action)
     noctalia.state.set("request", { action = action, at = noctalia.nowMs() })
@@ -54,84 +55,103 @@ local function commitCard(sha, commit)
     })
 end
 
-local function render()
-    local v = view()
-    local logVisible = showLog
-    if logVisible == nil then
-        logVisible = state.phase == "failed"
+local function statusRow(v)
+    return ui.row({ key = "status", gap = 10, align = "center" }, {
+        ui.glyph({ name = v.glyph, size = 22, color = v.color, rotation = v.busy and angle or 0 }),
+        ui.label({ text = v.title, fontSize = 16, fontWeight = "bold", flexGrow = 1 }),
+        ui.label({ text = v.detail or "", fontSize = 13, color = "on_surface_variant" }),
+    })
+end
+
+-- The commit a run installed, otherwise the latest one.
+local function shownCommit(v)
+    if v.ran and state.target then
+        return state.target, state.targetCommit
     end
+    return state.latest, state.latestCommit
+end
 
-    local children = {
-        ui.row({ key = "status", gap = 10, align = "center" }, {
-            ui.glyph({ name = v.glyph, size = 22, color = v.color, rotation = v.busy and angle or 0 }),
-            ui.label({ text = v.title, fontSize = 16, fontWeight = "bold", flexGrow = 1 }),
-            ui.label({ text = v.detail or "", fontSize = 13, color = "on_surface_variant" }),
+local function errorLabel(text)
+    return ui.label({ key = "message", text = text, color = "error", maxLines = 3 })
+end
+
+local function logVisible()
+    if showLog == nil then
+        return state.phase == "failed"
+    end
+    return showLog
+end
+
+local function startButton(text)
+    return ui.button({
+        key = "start",
+        text = text,
+        variant = "primary",
+        flexGrow = 1,
+        onClick = function()
+            showLog = nil
+            request("start")
+        end,
+    })
+end
+
+local function logButton()
+    return ui.button({
+        key = "log",
+        text = logVisible() and "Hide logs" or "Show logs",
+        variant = "ghost",
+        flexGrow = 1,
+        onClick = function()
+            showLog = not logVisible()
+            render()
+        end,
+    })
+end
+
+local function buttonRow(v)
+    local buttons = {}
+    if v.button then
+        table.insert(buttons, startButton(v.button))
+    end
+    if v.ran then
+        table.insert(buttons, logButton())
+    end
+    return ui.row({ key = "buttons", gap = 8 }, buttons)
+end
+
+local function logView()
+    return ui.scroll({
+        key = "logs",
+        height = 260,
+        padding = 10,
+        radius = 12,
+        fill = "surface_container",
+        stickToBottom = true,
+    }, {
+        ui.label({
+            text = log ~= "" and log or "No output yet",
+            fontFamily = "JetBrainsMono Nerd Font",
+            fontSize = 11,
+            color = "on_surface_variant",
         }),
-    }
+    })
+end
 
-    local sha = v.ran and state.target or state.latest
+function render()
+    local v = view()
+    local children = { statusRow(v) }
+    local sha, commit = shownCommit(v)
     if sha then
-        local commit = v.ran and state.target and state.targetCommit or state.latestCommit
         table.insert(children, commitCard(sha, commit))
     end
     if state.message then
-        table.insert(children, ui.label({ key = "message", text = state.message, color = "error", maxLines = 3 }))
+        table.insert(children, errorLabel(state.message))
     end
-
-    local buttons = {}
-    if v.button then
-        table.insert(
-            buttons,
-            ui.button({
-                key = "start",
-                text = v.button,
-                variant = "primary",
-                flexGrow = 1,
-                onClick = function()
-                    showLog = nil
-                    request("start")
-                end,
-            })
-        )
+    if v.button or v.ran then
+        table.insert(children, buttonRow(v))
     end
-    if v.ran then
-        table.insert(
-            buttons,
-            ui.button({
-                key = "log",
-                text = logVisible and "Hide logs" or "Show logs",
-                variant = "ghost",
-                flexGrow = 1,
-                onClick = function()
-                    showLog = not logVisible
-                    render()
-                end,
-            })
-        )
-    end
-    if #buttons > 0 then
-        table.insert(children, ui.row({ key = "buttons", gap = 8 }, buttons))
-    end
-
-    if v.ran and logVisible then
-        table.insert(
-            children,
-            ui.scroll({
-                key = "logs",
-                height = 260,
-                padding = 10,
-                radius = 12,
-                fill = "surface_container",
-                stickToBottom = true,
-            }, {
-                ui.label({
-                    text = log ~= "" and log or "No output yet",
-                    fontFamily = "JetBrainsMono Nerd Font",
-                    fontSize = 11,
-                    color = "on_surface_variant",
-                }),
-            })
-        )
+    if v.ran and logVisible() then
+        table.insert(children, logView())
     end
 
     panel.setNeedsFrameTick(v.busy == true)
