@@ -14,7 +14,7 @@
   };
 
   outputs =
-    { nixpkgs, ... }@inputs:
+    { self, nixpkgs, ... }@inputs:
     let
       linuxSystem = "x86_64-linux";
       darwinSystem = "aarch64-darwin";
@@ -54,8 +54,8 @@
             # Use the system's nixpkgs (config and overlays) for home packages too
             home-manager.useGlobalPkgs = true;
             home-manager.users.colby = ./config/home-linux.nix;
-            # Lets the upgrade panel tell which commit is running
-            system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
+            # The commit of this repo being built, so the upgrade panel can tell what is running
+            system.configurationRevision = self.rev or self.dirtyRev or null;
           }
         ];
       };
