@@ -29,14 +29,14 @@ local function view()
             button = "Try again",
             ran = true,
         }
-    elseif phase == "succeeded" and (state.latest == nil or state.latest == state.current) then
+    elseif phase == "succeeded" and not state.updateAvailable then
         return { title = "Upgrade succeeded", detail = took, glyph = "circle-check", color = "primary", ran = true }
     elseif state.latest == nil then
         if state.offline then
             return { title = "Couldn't reach GitHub", glyph = "cloud-off", color = "error" }
         end
         return { title = "Checking GitHub", glyph = "loader-2", color = "primary", busy = true }
-    elseif state.latest == state.current then
+    elseif not state.updateAvailable then
         return { title = "Up to date", glyph = "circle-check", color = "primary" }
     end
     return { title = "Update available", glyph = "cloud-download", color = "primary", button = "Upgrade" }

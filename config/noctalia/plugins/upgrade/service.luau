@@ -25,6 +25,7 @@ local function publish()
         message = message,
         current = current,
         latest = latest,
+        updateAvailable = latest ~= nil and latest ~= current,
         latestCommit = latest and commits[latest],
         target = run.target,
         targetCommit = run.target and commits[run.target],
