@@ -53,7 +53,8 @@ on NixOS, `build` and `test` touch the whole machine and need sudo.
 ## Formatting / lint
 
 - `just format` — format nix, lua, and bash
-- `just lint` — check/lint nix, lua, and bash
+- `just lint` — check/lint nix, lua, and bash; `just lint lua` (or `shell`,
+  `desktop`, `umbriel`, `noctalia`) runs just one
 
 ## Git / PRs
 
