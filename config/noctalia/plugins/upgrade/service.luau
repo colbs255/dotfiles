@@ -1,14 +1,16 @@
--- Tracks desktop-upgrade.service (config/configuration.nix) for the panel.
--- The run lives in systemd and /run, so a Noctalia restart picks it back up.
+-- Runs upgrades as transient systemd units and tracks the newest one for the panel.
+-- They outlive Noctalia, so a restart picks a run back up.
 local util = require("./util.luau")
 
-local UNIT = "desktop-upgrade.service"
-local RUN_DIR = "/run/desktop-upgrade/"
+local UNIT_PREFIX = "desktop-upgrade-"
 local COMMITS_URL = "https://api.github.com/repos/colbs255/dotfiles/commits/"
 local PANEL = "colby/upgrade:panel"
+local SYSTEM_BIN = "/run/current-system/sw/bin"
+local PHASES = { active = "succeeded", failed = "failed", inactive = "idle" } -- by ActiveState
 local ACTIVE_MS, IDLE_MS = 1000, 60000
 local FETCH_MS, RETRY_MS = 30 * 60 * 1000, 60000
 
+local run = {} -- newest unit: id, invocation, target, startedAt, finishedAt
 local phase = nil -- idle | authorizing | running | succeeded | failed
 local message = nil
 local commits = {} -- by sha
@@ -17,30 +19,18 @@ local nextFetchAt = 0
 local current = nil
 local checking = false
 
-local function readTrimmed(name)
-    local text = noctalia.readFile(RUN_DIR .. name)
-    local trimmed = text and text:match("^%s*(.-)%s*$")
-    return trimmed ~= "" and trimmed or nil
-end
-
-local function mtime(name)
-    local info = noctalia.fileInfo(RUN_DIR .. name)
-    return info and info.mtime
-end
-
 local function publish()
-    local target = readTrimmed("rev")
     noctalia.state.set("upgrade", {
         phase = phase or "idle",
         message = message,
         current = current,
         latest = latest,
         latestCommit = latest and commits[latest],
-        target = target,
-        targetCommit = target and commits[target],
+        target = run.target,
+        targetCommit = run.target and commits[run.target],
         offline = offline,
-        startedAt = mtime("invocation"),
-        finishedAt = mtime("result"),
+        startedAt = run.startedAt,
+        finishedAt = run.finishedAt,
     })
 end
 
@@ -52,7 +42,7 @@ local function fetchCommit(ref, onDone)
     noctalia.http({ url = COMMITS_URL .. ref }, function(res)
         fetching = false
         local ok, body = pcall(noctalia.json.decode, res.body or "")
-        if ok and type(body) == "table" and body.sha then
+        if ok and type(body) == "table" and body.sha and body.sha:match("^%x+$") then
             commits[body.sha] = {
                 subject = body.commit.message:match("^[^\r\n]*"),
                 time = util.isoToUnix(body.commit.committer.date),
@@ -81,13 +71,12 @@ local function refreshCurrent()
 end
 
 local function refreshLog()
-    local id = readTrimmed("invocation")
-    if id == nil then
+    if run.invocation == nil then
         noctalia.state.set("log", "")
         return
     end
     noctalia.runAsync(
-        { "journalctl", "--no-pager", "-o", "cat", "-n", "300", "_SYSTEMD_INVOCATION_ID=" .. id },
+        { "journalctl", "--no-pager", "-o", "cat", "-n", "300", "_SYSTEMD_INVOCATION_ID=" .. run.invocation },
         function(res)
             noctalia.state.set("log", (res.stdout:gsub("\27%[[%d;]*%a", ""):gsub("%s+$", "")))
         end
@@ -97,7 +86,7 @@ end
 local function onFinished()
     local ok = phase == "succeeded"
     if ok then
-        current = readTrimmed("rev") -- until refreshCurrent answers
+        current = run.target -- until refreshCurrent answers
     end
     refreshCurrent()
     if ok then
@@ -121,31 +110,51 @@ function openPanel()
     end
 end
 
+-- The newest unit in `systemctl show` output, or an empty table.
+local function newestRun(output)
+    local newest = {}
+    for block in (output .. "\n\n"):gmatch("(.-)\n\n") do
+        local props = {}
+        for key, value in block:gmatch("(%w+)=([^\n]*)") do
+            props[key] = value
+        end
+        if props.Id and (newest.id == nil or props.Id > newest.id) then
+            newest = {
+                id = props.Id,
+                invocation = props.InvocationID ~= "" and props.InvocationID or nil,
+                target = props.Description:match("%x+$"),
+                startedAt = tonumber(props.ExecMainStartTimestamp:match("%d+")),
+                finishedAt = tonumber(props.ExecMainExitTimestamp:match("%d+")),
+                phase = tonumber(props.Job) and "running" or PHASES[props.ActiveState] or "running",
+            }
+        end
+    end
+    return newest
+end
+
 local function check()
     if checking or phase == "authorizing" then
         return
     end
     checking = true
-    noctalia.runAsync({ "systemctl", "show", "-p", "ActiveState", "-p", "Job", UNIT }, function(res)
+    noctalia.runAsync({
+        "systemctl",
+        "show",
+        "--timestamp=unix",
+        "--property=Id,Job,ActiveState,InvocationID,Description,ExecMainStartTimestamp,ExecMainExitTimestamp",
+        UNIT_PREFIX .. "*",
+    }, function(res)
         checking = false
         if phase == "authorizing" or res.exitCode ~= 0 then
             return
         end
         local before = phase
-        local queued = tonumber(res.stdout:match("Job=(%d+)") or "0") > 0
-        local result = readTrimmed("result")
-        if queued or res.stdout:find("ActiveState=activating", 1, true) then
-            phase = "running"
-        elseif result then
-            phase = result == "success" and "succeeded" or "failed"
-        else
-            phase = "idle"
-        end
+        run = newestRun(res.stdout)
+        phase = run.phase or "idle"
 
         noctalia.setUpdateInterval(phase == "running" and ACTIVE_MS or IDLE_MS)
-        local target = readTrimmed("rev")
-        if target and commits[target] == nil and phase ~= "idle" then
-            fetchCommit(target, function() end)
+        if run.target and commits[run.target] == nil then
+            fetchCommit(run.target, function() end)
         end
         if phase == "running" or before ~= phase then
             refreshLog()
@@ -161,11 +170,24 @@ local function start()
     if phase == "running" or phase == "authorizing" then
         return
     end
+    if latest == nil then
+        message = "Couldn't reach GitHub."
+        publish()
+        return
+    end
     phase, message = "authorizing", nil
     publish()
+    local command = table.concat({
+        "systemd-run --quiet --no-block --service-type=oneshot",
+        "--remain-after-exit", -- keeps a successful run around to show
+        "--property=After=nixos-upgrade.service",
+        "--setenv=HOME=/root --setenv=PATH=" .. SYSTEM_BIN,
+        `--unit={UNIT_PREFIX}{os.time()} --description="Upgrade dotfiles to {latest}"`,
+        `{SYSTEM_BIN}/nixos-rebuild switch --flake github:colbs255/dotfiles/{latest}`,
+    }, " ")
     -- Not runAsync: its 60 s limit would cancel a slow password prompt.
     local output = {}
-    noctalia.runStream("systemctl start --no-block " .. UNIT .. " 2>&1; echo exit=$?", function(line)
+    noctalia.runStream(command .. " 2>&1; echo exit=$?", function(line)
         local code = line:match("^exit=(%d+)$")
         if code == nil then
             table.insert(output, line)
