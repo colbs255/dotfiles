@@ -10,6 +10,10 @@ description = "Upgrade this machine to the latest dotfiles commit on GitHub."
 id = "service"
 entry = "service.luau"
 
+[[widget]]
+id = "indicator"
+entry = "indicator.luau"
+
 [[panel]]
 id = "panel"
 entry = "panel.luau"

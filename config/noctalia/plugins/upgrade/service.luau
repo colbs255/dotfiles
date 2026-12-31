@@ -7,11 +7,13 @@ local RUN_DIR = "/run/desktop-upgrade/"
 local COMMITS_URL = "https://api.github.com/repos/colbs255/dotfiles/commits/"
 local PANEL = "colby/upgrade:panel"
 local ACTIVE_MS, IDLE_MS = 1000, 60000
+local FETCH_MS, RETRY_MS = 30 * 60 * 1000, 60000
 
 local phase = nil -- idle | authorizing | running | succeeded | failed
 local message = nil
 local commits = {} -- by sha
 local latest, fetching, offline = nil, false, false
+local nextFetchAt = 0
 local current = nil
 local checking = false
 
@@ -67,6 +69,7 @@ local function fetchLatest()
     fetchCommit("main", function(sha)
         latest = sha or latest
         offline = sha == nil
+        nextFetchAt = noctalia.nowMs() + (sha and FETCH_MS or RETRY_MS)
     end)
 end
 
@@ -93,6 +96,9 @@ end
 
 local function onFinished()
     local ok = phase == "succeeded"
+    if ok then
+        current = readTrimmed("rev") -- until refreshCurrent answers
+    end
     refreshCurrent()
     if ok then
         -- Noctalia doesn't notice home-manager swapping its config symlink.
@@ -176,6 +182,9 @@ end
 
 function update()
     check()
+    if noctalia.nowMs() >= nextFetchAt then
+        fetchLatest()
+    end
 end
 
 noctalia.state.watch("request", function(request)
@@ -189,4 +198,5 @@ noctalia.state.watch("request", function(request)
     end
 end)
 
+refreshCurrent()
 noctalia.setUpdateInterval(ACTIVE_MS)

@@ -53,9 +53,10 @@ _lint-umbriel:
 _lint-noctalia: _lint-noctalia-plugins _lint-noctalia-config
 _lint-noctalia-plugins:
     noctalia plugins lint config/noctalia/plugins/*
-# noctalia exits 0 on warnings (unknown keys, bad values), so fail on those too.
+# noctalia looks for plugins in $XDG_DATA_HOME/noctalia/plugins, so point it at
+# the repo. It exits 0 on warnings (unknown keys, bad values), so fail on those too.
 _lint-noctalia-config:
-    out="$(noctalia config validate config/noctalia 2>&1)"; rc=$?; echo "$out"; [ "$rc" -eq 0 ] && ! echo "$out" | grep -q 'warning(s)'
+    out="$(XDG_DATA_HOME="{{justfile_directory()}}/config" noctalia config validate config/noctalia 2>&1)"; rc=$?; echo "$out"; [ "$rc" -eq 0 ] && ! echo "$out" | grep -q 'warning(s)'
 [linux]
 clean:
     nix-collect-garbage --delete-older-than 7d

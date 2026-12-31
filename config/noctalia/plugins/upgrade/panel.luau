@@ -11,7 +11,7 @@ local function request(action)
     noctalia.state.set("request", { action = action, at = noctalia.nowMs() })
 end
 
--- What to show, given that a finished run is old news once main has moved on.
+-- What to show, given that a finished run is old news once main or this machine has moved on.
 local function view()
     local phase = state.phase
     local took = state.startedAt and state.finishedAt and util.formatDuration(state.finishedAt - state.startedAt)
@@ -29,7 +29,7 @@ local function view()
             button = "Try again",
             ran = true,
         }
-    elseif phase == "succeeded" and (state.latest == nil or state.latest == state.target) then
+    elseif phase == "succeeded" and (state.latest == nil or state.latest == state.current) then
         return { title = "Upgrade succeeded", detail = took, glyph = "circle-check", color = "primary", ran = true }
     elseif state.latest == nil then
         if state.offline then
