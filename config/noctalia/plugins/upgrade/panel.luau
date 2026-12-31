@@ -1,3 +1,5 @@
+local util = require("./util.luau")
+
 local SPIN_DEGREES_PER_MS = 0.36
 
 local state = noctalia.state.get("upgrade") or { phase = "idle" }
@@ -9,34 +11,14 @@ local function request(action)
     noctalia.state.set("request", { action = action, at = noctalia.nowMs() })
 end
 
-local function duration(seconds)
-    seconds = math.max(0, math.floor(seconds))
-    if seconds < 60 then
-        return `{seconds}s`
-    end
-    return `{seconds // 60}m {seconds % 60}s`
-end
-
-local function ago(time)
-    local minutes = math.max(0, os.time() - time) // 60
-    if minutes < 1 then
-        return "just now"
-    elseif minutes < 60 then
-        return `{minutes}m ago`
-    elseif minutes < 60 * 24 then
-        return `{minutes // 60}h ago`
-    end
-    return `{minutes // (60 * 24)}d ago`
-end
-
 -- What to show, given that a finished run is old news once main has moved on.
 local function view()
     local phase = state.phase
-    local took = state.startedAt and state.finishedAt and duration(state.finishedAt - state.startedAt)
+    local took = state.startedAt and state.finishedAt and util.duration(state.finishedAt - state.startedAt)
     if phase == "authorizing" then
         return { title = "Waiting for your password", glyph = "lock", color = "primary" }
     elseif phase == "running" then
-        local elapsed = state.startedAt and duration(os.time() - state.startedAt)
+        local elapsed = state.startedAt and util.duration(os.time() - state.startedAt)
         return { title = "Upgrading", detail = elapsed, glyph = "loader-2", color = "primary", busy = true, ran = true }
     elseif phase == "failed" then
         return {
@@ -63,7 +45,7 @@ end
 local function commitCard(sha, commit)
     local meta = sha:sub(1, 7)
     if commit and commit.time then
-        meta = `{meta}  ·  {noctalia.formatTime("{:%b %d, %H:%M}", commit.time)}  ·  {ago(commit.time)}`
+        meta = `{meta}  ·  {noctalia.formatTime("{:%b %d, %H:%M}", commit.time)}  ·  {util.ago(commit.time)}`
     end
     return ui.column({ key = "commit", gap = 4, padding = 12, radius = 12, fill = "surface_container" }, {
         ui.label({ text = commit and commit.subject or "Loading commit", fontWeight = "semibold", maxLines = 2 }),

@@ -1,5 +1,7 @@
 -- Tracks desktop-upgrade.service (config/configuration.nix) for the panel.
 -- The run lives in systemd and /run, so a Noctalia restart picks it back up.
+local util = require("./util.luau")
+
 local UNIT = "desktop-upgrade.service"
 local RUN_DIR = "/run/desktop-upgrade/"
 local COMMITS_URL = "https://api.github.com/repos/colbs255/dotfiles/commits/"
@@ -40,11 +42,6 @@ local function publish()
     })
 end
 
-local function isoToUnix(iso)
-    local y, mo, d, h, mi, s = iso:match("(%d+)-(%d+)-(%d+)T(%d+):(%d+):(%d+)Z")
-    return y and os.time({ year = y, month = mo, day = d, hour = h, min = mi, sec = s })
-end
-
 local function fetchCommit(ref, onDone)
     if fetching then
         return
@@ -56,7 +53,7 @@ local function fetchCommit(ref, onDone)
         if ok and type(body) == "table" and body.sha then
             commits[body.sha] = {
                 subject = body.commit.message:match("^[^\r\n]*"),
-                time = isoToUnix(body.commit.committer.date),
+                time = util.isoToUnix(body.commit.committer.date),
             }
             onDone(body.sha)
         else
