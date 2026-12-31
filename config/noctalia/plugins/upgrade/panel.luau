@@ -122,7 +122,7 @@ end
 local function logView()
     return ui.scroll({
         key = "logs",
-        height = 260,
+        flexGrow = 1,
         padding = 10,
         radius = 12,
         fill = "surface_container",
@@ -155,7 +155,7 @@ function render()
     end
 
     panel.setNeedsFrameTick(v.busy == true)
-    panel.render(ui.column({ gap = 14, padding = 8 }, children))
+    panel.render(ui.column({ gap = 14, padding = 8, flexGrow = 1 }, children))
 end
 
 function onOpen()

@@ -7,14 +7,16 @@ local COMMITS_URL = "https://api.github.com/repos/colbs255/dotfiles/commits/"
 local PANEL = "colby/upgrade:panel"
 local SYSTEM_BIN = "/run/current-system/sw/bin"
 local PHASES = { active = "succeeded", failed = "failed", inactive = "idle" } -- by ActiveState
+local LOG_LINES = 1000
 local ACTIVE_MS, IDLE_MS = 1000, 60000
 local FETCH_MS, RETRY_MS = 30 * 60 * 1000, 60000
 
-local run = {} -- newest unit: id, invocation, target, startedAt, finishedAt
+local run = {} -- newest unit: id, target, startedAt, finishedAt
 local phase = nil -- idle | authorizing | running | succeeded | failed
 local message = nil
 local commits = {} -- by sha
-local latest, fetching, offline = nil, false, false
+local fetching = {} -- by ref
+local latest, offline = nil, false
 local nextFetchAt = 0
 local current = nil
 local checking = false
@@ -36,12 +38,12 @@ local function publish()
 end
 
 local function fetchCommit(ref, onDone)
-    if fetching then
+    if fetching[ref] then
         return
     end
-    fetching = true
+    fetching[ref] = true
     noctalia.http({ url = COMMITS_URL .. ref }, function(res)
-        fetching = false
+        fetching[ref] = nil
         local ok, body = pcall(noctalia.json.decode, res.body or "")
         if ok and type(body) == "table" and body.sha and body.sha:match("^%x+$") then
             commits[body.sha] = {
@@ -72,16 +74,15 @@ local function refreshCurrent()
 end
 
 local function refreshLog()
-    if run.invocation == nil then
+    if run.id == nil then
         noctalia.state.set("log", "")
         return
     end
-    noctalia.runAsync(
-        { "journalctl", "--no-pager", "-o", "cat", "-n", "300", "_SYSTEMD_INVOCATION_ID=" .. run.invocation },
-        function(res)
-            noctalia.state.set("log", (res.stdout:gsub("\27%[[%d;]*%a", ""):gsub("%s+$", "")))
-        end
-    )
+    -- sed strips colors here because a long log would exceed the script's CPU budget.
+    local command = `journalctl --no-pager -o cat -n {LOG_LINES} -t {run.id} | sed 's/\\x1b\\[[0-9;]*[A-Za-z]//g'`
+    noctalia.runAsync(command, function(res)
+        noctalia.state.set("log", res.stdout)
+    end)
 end
 
 local function onFinished()
@@ -119,10 +120,10 @@ local function newestRun(output)
         for key, value in block:gmatch("(%w+)=([^\n]*)") do
             props[key] = value
         end
-        if props.Id and (newest.id == nil or props.Id > newest.id) then
+        local id = props.Id and props.Id:match("^(.-)%.service$")
+        if id and (newest.id == nil or id > newest.id) then
             newest = {
-                id = props.Id,
-                invocation = props.InvocationID ~= "" and props.InvocationID or nil,
+                id = id,
                 target = props.Description:match("%x+$"),
                 startedAt = tonumber(props.ExecMainStartTimestamp:match("%d+")),
                 finishedAt = tonumber(props.ExecMainExitTimestamp:match("%d+")),
@@ -142,7 +143,7 @@ local function check()
         "systemctl",
         "show",
         "--timestamp=unix",
-        "--property=Id,Job,ActiveState,InvocationID,Description,ExecMainStartTimestamp,ExecMainExitTimestamp",
+        "--property=Id,Job,ActiveState,Description,ExecMainStartTimestamp,ExecMainExitTimestamp",
         UNIT_PREFIX .. "*",
     }, function(res)
         checking = false
@@ -153,13 +154,13 @@ local function check()
         run = newestRun(res.stdout)
         phase = run.phase or "idle"
 
-        noctalia.setUpdateInterval(phase == "running" and ACTIVE_MS or IDLE_MS)
+        -- One more quick check after the end, for the last log lines.
+        local active = phase == "running" or before == "running"
+        noctalia.setUpdateInterval(active and ACTIVE_MS or IDLE_MS)
         if run.target and commits[run.target] == nil then
             fetchCommit(run.target, function() end)
         end
-        if phase == "running" or before ~= phase then
-            refreshLog()
-        end
+        refreshLog()
         if before == "running" and phase ~= "running" then
             onFinished()
         end
@@ -178,12 +179,15 @@ local function start()
     end
     phase, message = "authorizing", nil
     publish()
+    local unit = UNIT_PREFIX .. os.time()
     local command = table.concat({
         "systemd-run --quiet --no-block --service-type=oneshot",
         "--remain-after-exit", -- keeps a successful run around to show
         "--property=After=nixos-upgrade.service",
         "--setenv=HOME=/root --setenv=PATH=" .. SYSTEM_BIN,
-        `--unit={UNIT_PREFIX}{os.time()} --description="Upgrade dotfiles to {latest}"`,
+        -- nixos-rebuild switches in a unit of its own, so the log is found by this name.
+        "--property=SyslogIdentifier=" .. unit,
+        `--unit={unit} --description="Upgrade dotfiles to {latest}"`,
         `{SYSTEM_BIN}/nixos-rebuild switch --flake github:colbs255/dotfiles/{latest}`,
     }, " ")
     -- Not runAsync: its 60 s limit would cancel a slow password prompt.
