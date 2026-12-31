@@ -5,10 +5,16 @@ build:
 [macos]
 build:
     home-manager --extra-experimental-features nix-command --extra-experimental-features flakes switch --flake .
-# Activate without adding a boot entry; reverts on reboot. For quick iteration.
+# Activate without adding a boot entry; reverts on reboot. `just test home` does only the home config (no sudo).
 [linux]
-test:
+test scope="system":
+    @{{just_executable()}} _test-{{scope}}
+[linux]
+_test-system:
     sudo nixos-rebuild test --flake .
+[linux]
+_test-home:
+    "$(nix build --no-link --print-out-paths '.#nixosConfigurations.nixos.config.home-manager.users.colby.home.activationPackage')"/activate --driver-version 1
 # Build this machine's config without activating it (no sudo needed).
 [linux]
 check-build:
