@@ -14,11 +14,11 @@ end
 -- What to show, given that a finished run is old news once main has moved on.
 local function view()
     local phase = state.phase
-    local took = state.startedAt and state.finishedAt and util.duration(state.finishedAt - state.startedAt)
+    local took = state.startedAt and state.finishedAt and util.formatDuration(state.finishedAt - state.startedAt)
     if phase == "authorizing" then
         return { title = "Waiting for your password", glyph = "lock", color = "primary" }
     elseif phase == "running" then
-        local elapsed = state.startedAt and util.duration(os.time() - state.startedAt)
+        local elapsed = state.startedAt and util.formatDuration(os.time() - state.startedAt)
         return { title = "Upgrading", detail = elapsed, glyph = "loader-2", color = "primary", busy = true, ran = true }
     elseif phase == "failed" then
         return {
@@ -45,7 +45,8 @@ end
 local function commitCard(sha, commit)
     local meta = sha:sub(1, 7)
     if commit and commit.time then
-        meta = `{meta}  ·  {noctalia.formatTime("{:%b %d, %H:%M}", commit.time)}  ·  {util.ago(commit.time)}`
+        meta =
+            `{meta}  ·  {noctalia.formatTime("{:%b %d, %H:%M}", commit.time)}  ·  {util.formatTimeAgo(commit.time)}`
     end
     return ui.column({ key = "commit", gap = 4, padding = 12, radius = 12, fill = "surface_container" }, {
         ui.label({ text = commit and commit.subject or "Loading commit", fontWeight = "semibold", maxLines = 2 }),

@@ -1,6 +1,6 @@
 local util = {}
 
-function util.duration(seconds)
+function util.formatDuration(seconds)
     seconds = math.max(0, math.floor(seconds))
     if seconds < 60 then
         return `{seconds}s`
@@ -8,7 +8,7 @@ function util.duration(seconds)
     return `{seconds // 60}m {seconds % 60}s`
 end
 
-function util.ago(time)
+function util.formatTimeAgo(time)
     local minutes = math.max(0, os.time() - time) // 60
     if minutes < 1 then
         return "just now"
