@@ -76,11 +76,9 @@
 
   # Secret Service provider (gh, browsers, etc. store tokens here instead of
   # plaintext files). We log in on the TTY, so the "login" PAM service unlocks
-  # the keyring with the login password.
+  # the keyring with the login password. Also enables gcr-ssh-agent, which
+  # saves SSH key passphrases in the keyring.
   services.gnome.gnome-keyring.enable = true;
-  # SSH agent that can save key passphrases in the keyring. Conflicts with
-  # programs.ssh.startAgent.
-  services.gnome.gcr-ssh-agent.enable = true;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
