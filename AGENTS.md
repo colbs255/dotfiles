@@ -44,6 +44,7 @@ merges once "Validate configs" passes. To update locally instead:
 - `just build` — build and activate: system + user config on NixOS (sudo), user
   config on macOS
 - `just test` — NixOS only: like `build`, but no boot entry and reverts on reboot (sudo)
+- `just test home` — NixOS only: like `test`, but just the home config (no sudo)
 
 Always run `just check-build` after editing anything under `config/` to verify it
 builds before considering a config change done. Leave activating it to the user:
