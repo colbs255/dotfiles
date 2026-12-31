@@ -1,0 +1,19 @@
+id = "colby/upgrade"
+name = "Upgrade"
+version = "1.0.0"
+plugin_api = 56
+author = "colby"
+icon = "cloud-download"
+description = "Upgrade this machine to the latest dotfiles commit on GitHub."
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+placement = "attached"
+width = 440
+height = "content"
+max_height = 520

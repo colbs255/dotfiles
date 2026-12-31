@@ -125,6 +125,34 @@
     dates = "daily";
   };
 
+  # Apply main right now. Started from the Noctalia upgrade panel
+  # (config/noctalia/plugins/upgrade), which reads the files in /run/desktop-upgrade.
+  systemd.services.desktop-upgrade = {
+    description = "Upgrade to the latest dotfiles commit";
+    after = [ "nixos-upgrade.service" ];
+    # The switch this runs must not stop or restart it.
+    restartIfChanged = false;
+    unitConfig.X-StopOnRemoval = false;
+    environment.HOME = "/root";
+    path = config.systemd.services.nixos-upgrade.path ++ [ config.system.build.nixos-rebuild ];
+    serviceConfig = {
+      Type = "oneshot";
+      RuntimeDirectory = "desktop-upgrade";
+      RuntimeDirectoryPreserve = true;
+    };
+    script = ''
+      cd "$RUNTIME_DIRECTORY"
+      rm -f rev result
+      echo "$INVOCATION_ID" > invocation
+      git ls-remote --exit-code https://github.com/colbs255/dotfiles refs/heads/main > ref
+      cut -f1 ref > rev
+      nixos-rebuild switch --flake "github:colbs255/dotfiles/$(cat rev)"
+    '';
+    postStop = ''
+      echo "$SERVICE_RESULT" > "$RUNTIME_DIRECTORY/result"
+    '';
+  };
+
   environment.systemPackages = with pkgs; [
     vim
   ];

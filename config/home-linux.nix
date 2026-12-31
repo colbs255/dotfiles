@@ -38,6 +38,8 @@
     zathura.source = ./zathura;
   };
 
+  xdg.dataFile."noctalia/plugins/upgrade".source = ./noctalia/plugins/upgrade;
+
   # Nixpkgs 25.05 moved the location of nerdfonts and apps don't like it
   # We copy the fonts to the old location so our apps are happy
   home.file.".local/share/fonts/NerdFonts" = {

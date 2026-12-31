@@ -60,7 +60,7 @@ grid = true
 grid_columns = 1
 show_shortcuts = false
 
-# Listing any action replaces the defaults, so all five are spelled out.
+# Listing any action replaces the defaults, so they're all spelled out.
 [[shell.session.actions]]
 action = "lock"
 shortcut = "l"
@@ -87,10 +87,22 @@ action = "shutdown"
 shortcut = "p"
 variant = "ghost"
 
+[[shell.session.actions]]
+action = "command"
+label = "Upgrade"
+glyph = "cloud-download"
+command = "noctalia msg panel-open colby/upgrade:panel"
+shortcut = "u"
+variant = "ghost"
+
 [keybinds]
 cancel = ["Escape", "Ctrl+bracketleft"]
 down = ["Down", "Ctrl+n"]
 up = ["Up", "Ctrl+p"]
+
+# Upgrade panel, from config/noctalia/plugins/upgrade.
+[plugins]
+enabled = ["colby/upgrade"]
 
 # Idle: lock at 10 min, screen off at 11, suspend at 15 (seconds).
 # Overriding a behavior table drops its defaults, so action and timeout are
