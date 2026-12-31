@@ -40,8 +40,8 @@
 "Mod+K" = { action = "window-focus-or-workspace-up", repeat = false }
 "Mod+L" = "window-focus-right"
 "Mod+Shift+H" = "column-move-left"
-"Mod+Shift+J" = "window-move-down"
-"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+J" = { action = "window-move-or-workspace-down", repeat = false }
+"Mod+Shift+K" = { action = "window-move-or-workspace-up", repeat = false }
 "Mod+Shift+L" = "column-move-right"
 
 # --index is needed: a bare number means a workspace *named* that, and we only
