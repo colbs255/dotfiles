@@ -34,6 +34,23 @@ if common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); 
     esac
 fi
 
+# Lets agents push and open PRs as a GitHub App (see github-app-token.sh), once
+# the app's details are in the keyring. Without them, GitHub access stays
+# read-only and anonymous.
+if secret-tool lookup service nono-github-app key client-id >/dev/null 2>&1; then
+    args+=(--credential github_api --credential github_git)
+    # Programs from nixpkgs prefer this over the SSL_CERT_FILE that nono sets,
+    # and would reject its proxy's certificate.
+    unset NIX_SSL_CERT_FILE
+    # SSH keys aren't available in the sandbox, so SSH remotes use HTTPS.
+    count=${GIT_CONFIG_COUNT:-0}
+    for prefix in git@github.com: ssh://git@github.com/; do
+        export "GIT_CONFIG_KEY_$count=url.https://github.com/.insteadOf" "GIT_CONFIG_VALUE_$count=$prefix"
+        count=$((count + 1))
+    done
+    export GIT_CONFIG_COUNT=$count
+fi
+
 # Without job control, bash gives background jobs /dev/null as stdin unless
 # it's redirected explicitly; nono needs the terminal.
 nono run "${args[@]}" -- "$real" "$@" <&0 &

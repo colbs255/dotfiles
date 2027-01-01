@@ -15,6 +15,41 @@
     "allow": ["$XDG_CACHE_HOME/nix", "/tmp"],
     "unix_socket": ["/nix/var/nix/daemon-socket/socket"]
   },
+  "network": {
+    "custom_credentials": {
+      "github_api": {
+        "upstream": "https://api.github.com",
+        "credential_key": "cmd://github_api",
+        "credential_format": "Bearer {}",
+        "env_var": "GH_TOKEN",
+        "phantom_format": "ghp_{}",
+        "endpoint_rules": [
+          { "method": "*", "path": "/graphql" },
+          { "method": "*", "path": "/repos/colbs255/**" }
+        ]
+      },
+      "github_git": {
+        "upstream": "https://github.com",
+        "credential_key": "cmd://github_git",
+        "inject_mode": "basic_auth",
+        "env_var": "GH_TOKEN",
+        "phantom_format": "ghp_{}",
+        "endpoint_rules": [{ "method": "*", "path": "/colbs255/**" }]
+      }
+    }
+  },
+  "credential_capture": {
+    "github_api": {
+      "command": ["github-app-token"],
+      "timeout_secs": 30,
+      "cache_ttl_secs": 3000
+    },
+    "github_git": {
+      "command": ["github-app-token", "--basic"],
+      "timeout_secs": 30,
+      "cache_ttl_secs": 3000
+    }
+  },
   "linux": {
     "isolate": { "mounts": true, "ipc": true },
     "af_unix_mediation": "pathname"
