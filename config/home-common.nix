@@ -48,6 +48,11 @@ in
   home.file.".claude/commands".source = ./claude/commands;
   home.file.".claude/skills".source = ./claude/skills;
 
+  programs.direnv = {
+    enable = true;
+    config.global.hide_env_diff = true;
+  };
+
   home.packages = with pkgs; [
     # Editors / IDEs
     neovim
@@ -101,7 +106,6 @@ in
     tree-sitter
     shellcheck
     bash-language-server
-    direnv
 
     # Misc
     bitwarden-cli
