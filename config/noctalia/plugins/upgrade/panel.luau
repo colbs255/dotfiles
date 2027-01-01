@@ -82,16 +82,23 @@ local function logVisible()
     return showLog
 end
 
+local function startUpgrade()
+    showLog = nil
+    request("start")
+end
+
+local function toggleLog()
+    showLog = not logVisible()
+    render()
+end
+
 local function startButton(text)
     return ui.button({
         key = "start",
         text = text,
         variant = "primary",
         flexGrow = 1,
-        onClick = function()
-            showLog = nil
-            request("start")
-        end,
+        onClick = startUpgrade,
     })
 end
 
@@ -101,10 +108,7 @@ local function logButton()
         text = logVisible() and "Hide logs" or "Show logs",
         variant = "ghost",
         flexGrow = 1,
-        onClick = function()
-            showLog = not logVisible()
-            render()
-        end,
+        onClick = toggleLog,
     })
 end
 
@@ -167,6 +171,19 @@ end
 
 function onClose()
     noctalia.state.set("panelOpen", false)
+end
+
+-- Enter presses the main button, since a button can't be focused when the panel opens.
+function onKey(_, pressed, repeated)
+    if not pressed or repeated then
+        return
+    end
+    local v = view()
+    if v.button then
+        startUpgrade()
+    elseif v.ran then
+        toggleLog()
+    end
 end
 
 function onFrameTick(deltaMs)

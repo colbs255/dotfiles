@@ -21,3 +21,4 @@ placement = "attached"
 width = 440
 height = "content"
 max_height = 520
+capture_keys = ["Return"]
