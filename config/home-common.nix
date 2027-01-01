@@ -20,6 +20,7 @@ in
     nvim.source = ./nvim;
     fish.source = ./fish;
     bat.source = ./bat;
+    bottom.source = ./bottom;
     git.source = ./git;
     tmux.source = ./tmux;
     # Only the config file is managed here (not the whole hunk/ dir) so that
