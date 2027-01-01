@@ -21,7 +21,6 @@ in
     fish.source = ./fish;
     bat.source = ./bat;
     git.source = ./git;
-    "direnv/direnv.toml".source = ./direnv/direnv.toml;
     tmux.source = ./tmux;
     # Only the config file is managed here (not the whole hunk/ dir) so that
     # state.json and extensions/ stay writable for hunk's own runtime use.
@@ -48,6 +47,11 @@ in
   home.file.".claude/settings.json".source = ./claude/settings.json;
   home.file.".claude/commands".source = ./claude/commands;
   home.file.".claude/skills".source = ./claude/skills;
+
+  programs.direnv = {
+    enable = true;
+    config.global.hide_env_diff = true;
+  };
 
   home.packages = with pkgs; [
     # Editors / IDEs
@@ -102,7 +106,6 @@ in
     tree-sitter
     shellcheck
     bash-language-server
-    direnv
 
     # Misc
     bitwarden-cli
