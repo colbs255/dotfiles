@@ -44,8 +44,8 @@ close_buttons = false
 shortcut_keys = "fjdkslaghe"
 
 [colors.border]
-focused = "#33ccffee"
-unfocused = "#595959aa"
+focused = "#7aa2f7ff"
+unfocused = "#3b4261ff"
 
 [[window_rule]]
 blur = true
