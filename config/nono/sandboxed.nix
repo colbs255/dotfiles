@@ -5,6 +5,16 @@
 # bin/<bin>-unsandboxed as a deliberate escape hatch.
 { pkgs, lib }:
 let
+  githubAppToken = pkgs.writeShellApplication {
+    name = "github-app-token";
+    runtimeInputs = with pkgs; [
+      curl
+      jq
+      libsecret
+      openssl
+    ];
+    text = builtins.readFile ./github-app-token.sh;
+  };
   runSandboxed = pkgs.writeShellApplication {
     name = "run-sandboxed";
     runtimeInputs = [
@@ -12,6 +22,11 @@ let
       # run-sandboxed.sh calls `git rev-parse --git-common-dir` to find a
       # worktree's shared .git dir outside the cwd and grant it to the sandbox.
       pkgs.git
+    ]
+    # Uses the Linux keyring, so GitHub access isn't set up on macOS.
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      pkgs.libsecret
+      githubAppToken
     ];
     text = builtins.readFile ./run-sandboxed.sh;
   };
