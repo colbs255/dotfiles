@@ -30,6 +30,7 @@ extent_presets = [0.333, 0.5, 0.667, 1.0]
 default_extent_fraction = 0.5
 
 [appearance]
+border_width = 3
 corner_radius = 16
 
 [appearance.shadow]
@@ -44,8 +45,8 @@ close_buttons = false
 shortcut_keys = "fjdkslaghe"
 
 [colors.border]
-focused = "#33ccffee"
-unfocused = "#595959aa"
+focused = "#7aa2f7ff"
+unfocused = "#3b4261ff"
 
 [[window_rule]]
 blur = true
